@@ -25,7 +25,7 @@ clip:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 14l3 3 5-6',
 all:'M8 4h12v12H8ZM4 8v12h12m-5-10 2 2 4-5'};
 const icon=(n,s=20)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[n]+'"/></svg>';
 const safe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const num=n=>Number(n).toLocaleString('ar-IQ-u-nu-arab'),qty=n=>num(n)+' '+(n>=3&&n<=10?'أسئلة':'سؤالاً'),abc='ABCDE';
+const num=n=>Number(n).toLocaleString('ar-IQ-u-nu-arab'),qty=n=>n===1?'سؤال واحد':n===2?'سؤالان':num(n)+' '+(n>=3&&n<=10?'أسئلة':'سؤالاً'),abc='ABCDE';
 function read(k){try{return JSON.parse(localStorage.getItem('os4v3'+k))}catch{return null}}
 function save(k,v){try{localStorage.setItem('os4v3'+k,JSON.stringify(v));return true}catch{return false}}
 const btn=(title,act,cls='soft',disabled=false)=>'<button class="'+cls+'" data-do="'+act+'" '+(disabled?'disabled':'')+'>'+title+'</button>';
@@ -37,7 +37,7 @@ function dialog(title,body,yes,doit){
 function theme(on){document.documentElement.classList.toggle('dark',!!on);$('theme').innerHTML=icon(on?'sun':'moon')}
 theme(read('dark'));$('theme').onclick=()=>{const on=!document.documentElement.classList.contains('dark');theme(on);save('dark',on)};
 $('mark').innerHTML=icon('tooth',30);$('info').innerHTML=icon('info');
-$('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>أسئلة وزارية في جراحة الفم للمرحلة الرابعة. يعرض الموقع السنوات والأدوار كما وردت، ويستخدم حروفاً متسلسلة للخيارات. قُسّمت الأبواب المشتركة حسب الموضوع.</p><p>التصحيح والشرح مبنيان على ١١ ملفاً من محاضرات الجامعة. يظهر اسم الملف ورقم صفحة PDF بعد الإجابة. بعض الإجابات مستنتجة من الجدول أو من مقارنة الخيارات، وتظهر ملاحظات الصياغة والاختلاف باللون الكهرماني.</p><p>لا يدخل السؤال في الدرجة إذا غابت محاضرته أو تعذّر تحديد جواب واحد. التصحيح يعتمد على محاضرات الجامعة وحدها.</p><p>للمذاكرة فقط. لا تستخدم خيارات الامتحان أو الشرح كتعليمات علاجية.</p><small style="display:block;margin-top:1.1rem;text-align:center;color:var(--muted);font-size:.875rem;font-weight:400;line-height:1.7">يهدى ثواب هذا العمل إلى المرحوم كاظم دشر<span style="display:block;margin-top:.35rem;font-size:.78rem;opacity:.74">(الفاتحة)</span></small>');
+$('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>أسئلة وزارية في جراحة الفم للمرحلة الرابعة. يعرض الموقع السنوات والأدوار كما وردت، ويتغيّر ترتيب الخيارات في كل محاولة جديدة. عند الإشارة إلى أكثر من خيار، تتبع الحروف الترتيب الظاهر أمامك. قُسّمت الأبواب المشتركة حسب الموضوع.</p><p>التصحيح والشرح مبنيان على ١١ ملفاً من محاضرات الجامعة. يظهر اسم الملف ورقم صفحة PDF بعد الإجابة. بعض الإجابات مستنتجة من الجدول أو من مقارنة الخيارات، وتظهر ملاحظات الصياغة والاختلاف باللون الكهرماني.</p><p>تستند الإجابات إلى محاضرات الجامعة. إذا لم يتوفّر جواب موثّق، يُحفظ اختيارك للمراجعة دون اعتباره خطأ.</p><p>للمذاكرة فقط. لا تستخدم خيارات الامتحان أو الشرح كتعليمات علاجية.</p><small style="display:block;margin-top:1.1rem;text-align:center;color:var(--muted);font-size:.875rem;font-weight:400;line-height:1.7">يهدى ثواب هذا العمل إلى المرحوم كاظم دشر<span style="display:block;margin-top:.35rem;font-size:.78rem;opacity:.74">(الفاتحة)</span></small>');
 const graded=q=>Number.isInteger(q.k);
 const topics=TOP.map((t,i)=>{let qs=Q.filter(q=>q.t===i);return {ar:t[0],en:t[1],ic:t[2],keywords:t.join(' '),n:qs.length,g:qs.filter(graded).length}});
 const midTopics=[0,22,23,1,2,3,4,6,7,8,10],allTopics=[0,22,23,...TOP.map((_,i)=>i).slice(1,22)];
@@ -47,10 +47,10 @@ function moveTop(){window.scrollTo(0,0);const el=app.querySelector('h1');if(el){
 function home(){
  mid=true; picked=new Set([...picked].filter(i=>midTopics.includes(i)));
  view='home';document.body.className='choosing';filter='';
- app.innerHTML='<section class="hero">'+$('drawing').innerHTML+'<div class="inline eyebrow">'+icon('book')+' المرحلة الرابعة <i></i> الأسئلة الوزارية</div><h1>اختار المحاضرات</h1><p>حدّد محاضرة أو أكثر حتى تبدأ امتحانك بأسئلتها الوزارية.</p></section>'+
- (run?'<div class="panel row resume"><strong>'+(run.done?'آخر نتيجة':('عندك امتحان محفوظ · '+num(Object.keys(run.answers).length)+' من '+num(run.ids.length)))+'</strong>'+btn(run.done?'عرض النتيجة':'كمّل الامتحان','resume')+'</div>':'')+
+ app.innerHTML='<section class="hero">'+$('drawing').innerHTML+'<div class="inline eyebrow">'+icon('book')+' المرحلة الرابعة <i></i> الأسئلة الوزارية</div><h1>اختر المحاضرات</h1><p>حدّد محاضرة أو أكثر للتدرّب على أسئلتها الوزارية.</p></section>'+
+ (run?'<div class="panel row resume"><strong>'+(run.done?'آخر نتيجة':('امتحان محفوظ · '+num(Object.keys(run.answers).length)+' من '+num(run.ids.length)))+'</strong>'+btn(run.done?'عرض النتيجة':'استكمال الامتحان','resume')+'</div>':'')+
  '<div class="layout"><section class="catalog"><label class="toggle mid"><span class="inline">'+icon('book',21)+'محاضرات نصف السنة فقط <span class="badge">١١</span></span><input type="checkbox" role="switch" id="mid" checked></label><div class="bar row"><label class="search inline">'+icon('search')+'<input type="search" placeholder="ابحث عن محاضرة..." aria-label="ابحث عن محاضرة" id="find"></label><button id="all" class="inline link" data-do="all"></button></div><div class="list" id="list"></div></section>'+
- '<aside><div class="panel sum"><h2 class="inline">'+icon('clip',24)+'ملخص الامتحان</h2><div class="stats"><div><b id="tn"></b><span>المحاضرات</span></div><div><b id="qn"></b><span>الأسئلة</span></div></div><div class="muted" id="count" aria-live="polite"></div><button class="primary" data-do="start" id="start">ابدأ الامتحان</button></div><div class="note inline">'+icon('info',18)+'<span>التصحيح حسب محاضرات الجامعة. أسئلة المراجعة ما تدخل بالدرجة.</span></div></aside></div>';
+ '<aside><div class="panel sum"><h2 class="inline">'+icon('clip',24)+'ملخص الامتحان</h2><div class="stats"><div><b id="tn"></b><span>المحاضرات</span></div><div><b id="qn"></b><span>الأسئلة</span></div></div><div class="muted" id="count" aria-live="polite"></div><button class="primary" data-do="start" id="start">ابدأ الامتحان</button></div><div class="note inline">'+icon('info',18)+'<span>يتغيّر ترتيب الخيارات عند بدء محاولة جديدة.</span></div></aside></div>';
  $('mid').checked=true;
  $('mid').onchange=e=>{mid=e.target.checked;if(mid)picked=new Set([...picked].filter(i=>midTopics.includes(i)));catalog()};
  $('find').oninput=e=>{filter=e.target.value;catalog()};
@@ -59,35 +59,70 @@ function home(){
 const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').trim();
 function catalog(){
  visible=(mid?midTopics:allTopics).filter(i=>norm(topics[i].keywords).includes(norm(filter)));
- $('list').innerHTML=visible.map(i=>{const t=topics[i];return '<label class="lecture"><input type="checkbox" value="'+i+'" '+(picked.has(i)?'checked':'')+'><span class="symbol c'+[0,1,2,3,4,1,3,0,4,2,2][i%11]+'">'+icon(t.ic,25)+'</span><span><strong>'+t.ar+'</strong><span class="en" dir="ltr" lang="en">'+t.en+'</span><span class="meta"><span>'+qty(t.n)+'</span><span class="'+(t.g?'active':'')+'">'+(t.g?num(t.g)+' بالدرجة':'مراجعة فقط')+'</span></span></span><span class="check">'+icon('check',18)+'</span></label>'}).join('')||'<p class="panel empty">ماكو نتائج مطابقة. جرّب كلمة ثانية أو غيّر خيارات التصفية.</p>';
+ $('list').innerHTML=visible.map(i=>{const t=topics[i];return '<label class="lecture"><input type="checkbox" value="'+i+'" '+(picked.has(i)?'checked':'')+'><span class="symbol c'+[0,1,2,3,4,1,3,0,4,2,2][i%11]+'">'+icon(t.ic,25)+'</span><span><strong>'+t.ar+'</strong><span class="en" dir="ltr" lang="en">'+t.en+'</span><span class="meta">'+qty(t.n)+'</span></span><span class="check">'+icon('check',18)+'</span></label>'}).join('')||'<p class="panel empty">لا توجد محاضرات مطابقة. جرّب كلمة أخرى أو غيّر خيارات التصفية.</p>';
  $('list').onchange=e=>{let i=+e.target.value;if(e.target.checked)picked.add(i);else picked.delete(i);counts()};counts()
 }
 function counts(){
- save('picked24',[...picked]);let ids=selected(),g=ids.filter(i=>graded(Q[i])).length;
+ save('picked24',[...picked]);let ids=selected();
  $('all').disabled=!visible.length;$('all').innerHTML=icon('all',19)+(visible.length&&visible.every(i=>picked.has(i))?'إلغاء التحديد':filter?'تحديد النتائج':'تحديد الكل');
- $('tn').textContent=num(picked.size);$('qn').textContent=num(ids.length);$('count').textContent=ids.length?num(g)+' بالدرجة · '+num(ids.length-g)+' للمراجعة':'حدّد محاضرة للبدء';
- $('start').disabled=!ids.length;$('start').textContent=ids.length&&!g?'ابدأ المراجعة':'ابدأ الامتحان'
+ $('tn').textContent=num(picked.size);$('qn').textContent=num(ids.length);$('count').textContent=ids.length?'':'حدّد محاضرة للبدء';
+ $('start').disabled=!ids.length
 }
 function persist(){stored=save('run',run)}
 function start(ids,retry=false){
  if(!ids.length)return;
- run={ids,answers:{},at:0,done:false,retry};persist();quiz()
+ const orders={};
+ for(const i of ids)orders[i]=shuffle(Q[i],run?.orders?.[i]);
+ run={ids,orders,answers:{},at:0,done:false,retry};persist();quiz()
 }
 const dates=q=>'<div class="inline tags">'+(q.y.length?q.y.map(d=>'<span class="chip">'+d.split('-')[0]+(d.includes('-')?' · الدور '+(d.endsWith('1')?'الأول':'الثاني'):'')+'</span>').join(''):'<span class="chip">السنة غير مذكورة</span>')+'</div>';
 const stem=q=>'<div lang="en" dir="ltr" class="stem">'+safe(q.q)+'</div>';
-const answer=(q,j)=>'<div dir="ltr" lang="en" class="answerText">'+abc[j]+'. '+safe(q.o[j])+'</div>';
+// run.answers always stores the original option index. Only these display functions use letters.
+const original=q=>q.o.map((_,i)=>i);
+function orderOf(q){return run?.orders?.[Q.indexOf(q)]||original(q)}
+function shuffle(q,prev){
+ const a=original(q),prior=prev||original(q);
+ if(a.length<2)return a;
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]
+ }
+ // A repeated layout defeats practice, especially on a retry.
+ if(a.every((x,i)=>x===prior[i]))a.push(a.shift());
+ return a
+}
+const letter=(q,i)=>abc[orderOf(q).indexOf(i)];
+const groupPattern=/^(?:E-)?(?:all|none|not)\b.*\b(?:above|options)\b/i;
+const combination=/^(?:both\s+)?[a-e](?:\s*(?:,\s*(?:and|&)?|&|and)\s*[a-e])+(?: were true)?\.?$/i;
+function optionText(q,index){
+ const text=q.o[index];
+ // Translate references to the underlying statements, excluding other composite options.
+ const labels=ids=>ids.map(i=>letter(q,i)).sort().join(', ');
+ if(combination.test(text)){
+  const refs=text.replace(/^both\s+| were true\.?$/ig,'').replace(/and/ig,'&').match(/[a-e]/ig).map(ch=>abc.indexOf(ch.toUpperCase()));
+  const list=labels(refs).replace(/, ([A-E])$/, ' and $1');
+  return list+(/were true/i.test(text)?' were true':'');
+ }
+ if(groupPattern.test(text)){
+  const refs=original(q).filter(i=>i<index&&!groupPattern.test(q.o[i])&&!combination.test(q.o[i]));
+  const group=labels(refs);
+  if(/were false/i.test(text))return 'All are false ('+group+').';
+  return (/^all/i.test(text)?'All of these':'None of these')+' ('+group+').';
+ }
+ return text
+}
+const answer=(q,j)=>'<div dir="ltr" lang="en" class="answerText">'+letter(q,j)+'. '+safe(optionText(q,j))+'</div>';
 function errorNote(q,j){
  const id=Q.indexOf(q),option=q.o[j];
  const special={
   0:['خفض الرأس لا يحقق وضعية الجلوس المقترحة.','الانبطاح على البطن غير مذكور ضمن الوضعيتين الموصى بهما.','','الاستلقاء التام قد لا يتحمّله المريض بسبب الوذمة الرئوية.','المحاضرة تذكر رفع الجذع، لا تدوير المريض على جانبه.'],
   1:['الأزيثروميسين بجرعة 700 ملغ لا يطابق الجدول.','','هذا نظام متكرر يبدأ قبل يوم، والمطلوب جرعة وقائية واحدة.','هذا الدواء والجرعة غير مدرجين في سطر الوقاية الفموية المعتادة.','الجدول لا يذكر سيفترياكسون فموياً بهذه الجرعة.'],
   2:['أربع خراطيش بهذا التركيز تعطي 0.09 ملغ.','','أربع خراطيش بهذا التركيز تعطي 0.072 ملغ، أي ضعف الحد.','أربع خراطيش بهذا التركيز تعطي 0.08 ملغ.','يوجد تركيز يحقق الحد المذكور عند حساب الجرعة.'],
-  4:['تحدد المحاضرة سقفاً للجرعة، ولا تمنعها منعاً مطلقاً.','الرقمان في اختيارك معكوسان.','','القيمتان أعلى من السقفين المذكورين.','هذا الخيار يلغي حد الجرعة.'],
-  6:['حصر الرعاية بالضروري يخص الذبحة غير المستقرة.','تحضير خط وريدي مذكور ضمن فئة الخطورة العالية.','تُسمح الرعاية الروتينية عند استقرار الحالة وضبطها.','تاريخ المجازة وحده لا يبرر الوقاية بالمضاد.'],
+  4:['تحدد المحاضرة سقفاً للجرعة، ولا تمنعها منعاً مطلقاً.','عُكست جرعتا الأدرينالين والليفونوردفرين في هذا البديل.','','القيمتان أعلى من السقفين المذكورين.','هذا الخيار يلغي حد الجرعة.'],
+  6:['حصر الرعاية بالضروري يخص الذبحة غير المستقرة.','تحضير خط وريدي مذكور ضمن فئة الخطورة العالية.','تُتاح الرعاية الروتينية عند استقرار الحالة وضبطها.','تاريخ المجازة وحده لا يبرر الوقاية بالمضاد.'],
   14:['','انتبه للفرق بين الدقائق والساعات.','قد يمتد الألم إلى أي من الذراعين، فلا يتميز بالجهة اليمنى.','النيتروغليسرين يخفف الأعراض، لكنه غير مدرج كمضاد صفيحات.','هذا اقتراح دوائي وليس وصفاً لعلامة الذبحة.'],
   18:['هذا المجال كله دون الحد الأدنى في الجدول.','','هذا حد يرتبط بخطر النزف وليس المجال الطبيعي.','هذه قيمة منفردة دون المجال الطبيعي.','هذا المجال ينتهي قرب الحد الأدنى ولا يصل إلى الحد الأعلى.'],
   20:['الإيقاف قد يزيد خطر الخثار.','فحص INR ورد في سياق الوارفارين.','','استعمال الأسبرين وحده لا يحصر الرعاية بالحالات الطارئة.','الخيار يفرض عدّ الصفائح قبل كل إجراء دون هذا الشرط في النص.'],
-  22:['','خلطت بين PT وPTT.','هذا زمن aPTT في الجدول.','المسار الداخلي يُقيّم بواسطة aPTT.','يوجد خيار يجمع الزمن الصحيح والمسار الصحيح.'],
+  22:['','يختلف الاختباران في المسار الذي يقيسه كلّ منهما.','هذا زمن aPTT في الجدول.','المسار الداخلي يُقيّم بواسطة aPTT.','يوجد خيار يجمع الزمن الصحيح والمسار الصحيح.'],
   34:['لا يمكن تعميم السماح بمضادات الالتهاب مع الربو.','','تسمح المحاضرة بالتهدئة بهذا الغاز عند الحاجة.','السلفيت في بعض المحاليل قد يسبب تفاعلاً.','قد يرفع السيبروفلوكساسين مستوى الثيوفيلين.'],
   35:['الستيرويد أبطأ من المطلوب عند بداية النوبة.','','المطلوب موسّع قصير المفعول سريع الاستجابة.','ليس أول إجراء دوائي مذكور في فقرة بداية النوبة.','السيفالوسبورين مضاد جرثومي وليس موسعاً قصبياً.'],
   37:['اتجاه ثاني أكسيد الكربون معكوس.','النسبة واتجاه الغازين لا يطابقان النمط المذكور.','','اتجاه الغازين صحيح لكن النسبة معكوسة.','اتجاه الأكسجين وثاني أكسيد الكربون معكوس.'],
@@ -97,24 +132,26 @@ function errorNote(q,j){
   97:['','هذا مسار حقني لمن يتعذر عليه تناول العلاج فموياً.','يرد هذان البديلان في قسم حساسية البنسلين.','هذه الجرعة لا ترد في الجدول كخيار فموي اعتيادي.','السيفالكسين مذكور ضمن البدائل عند وجود حساسية مناسبة.']
  };
  if(special[id]?.[j])return special[id][j];
- if(/except|incorrect|statement false/i.test(q.q)&&!/^all|^none/i.test(option))return 'السؤال يطلب الاستثناء. العبارة اللي اخترتها ما تحقق هذا الشرط.';
- if(/^all/i.test(q.o[q.k])&&!/none/i.test(option))return 'اختيارك يغطي جزءاً من الإجابة. بقية النقاط المشمولة مطلوبة أيضاً.';
- if(/^none/i.test(option))return 'أحد البدائل يطابق المحاضرة، لذلك استبعادها كلها غير صحيح.';
+ if(/except|incorrect|statement false/i.test(q.q)&&!groupPattern.test(option))return 'المطلوب هو الاستثناء. حدّد العبارة المخالفة لما ورد في المحاضرة.';
+ if(/^all/i.test(q.o[q.k])&&!groupPattern.test(option))return 'هذه الإجابة تشمل جزءاً من المطلوب. راجع كيف ترتبط العبارات الصحيحة ببعضها.';
  return ''
 }
 function why(q,j){
  const note=graded(q)&&q.k!==j?errorNote(q,j):'';
- return (note?'<div class="explain"><h3>ليش اختيارك '+abc[j]+' خطأ؟</h3>'+note+'</div>':'')+(q.w?'<div class="notice"><b class="inline">'+icon('info',19)+(q.diff?'اختلاف في الإجابة':'انتبه لصياغة السؤال')+'</b>'+safe(q.w)+'</div>':'')+
- (q.b?'<div class="explain"><h3>'+(graded(q)?'ليش هذا الجواب؟':'شنو تذكر المحاضرة؟')+'</h3><p>'+safe(q.b)+'</p><div class="ref">محاضرة الجامعة · <bdi dir="ltr">'+safe(q.r.split(' · ')[0])+'.pdf</bdi> · ص '+safe(q.r.split(' · ')[1])+'</div></div>':'<p class="explain">محاضرة الجامعة لهذا الموضوع غير متوفرة ضمن الملفات المعتمدة. حُفظ اختيارك للمراجعة من دون تصحيح أو خصم.</p>')
+ return (q.b?'<div class="explain"><h3>'+(graded(q)?'تفسير الإجابة':'ما توضّحه المحاضرة')+'</h3><p>'+safe(q.b)+'</p>'+
+ (note?'<p><b>سبب استبعاد اختيارك</b> · '+safe(note)+'</p>':'')+
+ '<div class="ref">محاضرة الجامعة · <bdi dir="ltr">'+safe(q.r.split(' · ')[0])+'.pdf</bdi> · ص '+safe(q.r.split(' · ')[1])+'</div></div>':
+ '<p class="explain">لم تتوفّر محاضرة الجامعة لهذا الموضوع. يمكنك العودة إلى اختيارك في ملخّص الإجابات.</p>')+
+ (q.w?'<div class="notice"><b class="inline">'+icon('info',19)+(q.diff?'اختلاف في الإجابة':'ملاحظة على السؤال')+'</b>'+safe(q.w)+'</div>':'')
 }
 function feedback(q,j){
  const ok=graded(q)&&q.k===j;
- return '<div id="feedback" role="status"><div class="mark '+(!graded(q)?'neutral':ok?'good':'bad')+'"><h3 class="inline">'+icon(!graded(q)?'book':ok?'check':'cross')+(!graded(q)?'للمراجعة فقط · خارج الدرجة':ok?'إجابة صحيحة':'إجابة خاطئة')+'</h3>'+(graded(q)&&!ok?'<p>الجواب الصحيح حسب المحاضرة</p>'+answer(q,q.k):'')+'</div>'+why(q,j)+'</div>'
+ return '<div id="feedback" role="status"><div class="mark '+(!graded(q)?'neutral':ok?'good':'bad')+'"><h3 class="inline">'+icon(!graded(q)?'book':ok?'check':'cross')+(!graded(q)?'حُفظ اختيارك':'إجابة '+(ok?'صحيحة':'خاطئة'))+'</h3>'+(graded(q)&&!ok?'<p>الإجابة الصحيحة حسب المحاضرة</p>'+answer(q,q.k):'')+'</div>'+why(q,j)+'</div>'
 }
 function quiz(after=false){
  view='quiz';document.body.className='';let {ids,at,answers}=run,id=ids[at],q=Q[id],j=answers[id],done=j!=null,n=Object.keys(answers).length;
- app.innerHTML='<div class="paper"><div class="row top"><h3>'+(run.retry?'إعادة الأخطاء':'السؤال')+' '+num(at+1)+' من '+num(ids.length)+'</h3>'+btn('المحاضرات','home','link')+'</div><div class="progress"><i style="width:'+n/ids.length*100+'%"></i></div><div class="panel"><div class="row tags"><h1 style="font-size:1.15rem">'+topics[q.t].ar+'</h1>'+(!graded(q)?'<span class="muted">للمراجعة فقط</span>':'')+'</div><div style="margin-top:12px">'+dates(q)+'</div>'+stem(q)+
- '<div dir="ltr" lang="en">'+q.o.map((o,k)=>{let c=done?(q.k===k?'good':j===k?graded(q)?'bad':'neutral':''):'';return btn('<span class="letter">'+abc[k]+'</span><span>'+safe(o)+'</span>'+(c?icon(c==='good'?'check':c==='bad'?'cross':'book'):''),'pick'+k,'choice '+c,done)}).join('')+'</div>'+
+ app.innerHTML='<div class="paper"><div class="row top"><h3>'+(run.retry?'إعادة الأخطاء':'السؤال')+' '+num(at+1)+' من '+num(ids.length)+'</h3>'+btn('المحاضرات','home','link')+'</div><div class="progress"><i style="width:'+n/ids.length*100+'%"></i></div><div class="panel"><div class="row tags"><h1 style="font-size:1.15rem">'+topics[q.t].ar+'</h1>'+'</div><div style="margin-top:12px">'+dates(q)+'</div>'+stem(q)+
+ '<div dir="ltr" lang="en">'+orderOf(q).map((k,pos)=>{const o=optionText(q,k);let c=done?(q.k===k?'good':j===k?graded(q)?'bad':'neutral':''):'';return btn('<span class="letter">'+abc[pos]+'</span><span>'+safe(o)+'</span>'+(c?icon(c==='good'?'check':c==='bad'?'cross':'book'):''),'pick'+k,'choice '+c,done)}).join('')+'</div>'+
  (done?feedback(q,j):'')+'<div class="row nav">'+(at?btn('السابق','prev','soft'):'')+(n&&n<ids.length?btn('إنهاء مبكر','finish','link'):'')+btn(at+1===ids.length?'عرض النتيجة':'السؤال التالي','next','primary',!done)+'</div></div>'+
  '<p class="ref">'+(stored?'تُحفظ إجاباتك على هذا المتصفح.':'التخزين المحلي غير متاح. أبقِ الصفحة مفتوحة.')+' للمذاكرة فقط.</p></div>';
  if(after){const el=$('feedback');if(el.getBoundingClientRect().bottom>innerHeight-80)el.scrollIntoView({block:'center'})}else moveTop()
@@ -127,13 +164,19 @@ function outcome(){
 function result(){
  run.done=true;persist();view='result';document.body.className='';
  const {answered,scored,wrong,review,right}=outcome(),n=scored.length,unanswered=run.ids.length-answered.length;
- const card=i=>{let q=Q[i],j=run.answers[i];return '<article class="panel review"><h3>'+topics[q.t].ar+'</h3>'+dates(q)+stem(q)+'<div class="'+(graded(q)?'bad':'neutral')+'">اختيارك'+answer(q,j)+'</div>'+(graded(q)?'<div class="good">الجواب الصحيح'+answer(q,q.k)+'</div>':'')+why(q,j)+'</article>'};
- app.innerHTML='<div class="paper result"><section class="panel"><div class="row"><div><h1>'+(n?'نتيجة الامتحان':'ملخص المراجعة')+'</h1><p class="muted">'+(n?'جاوبت صح على '+num(right)+' من '+num(n)+' أسئلة محسوبة.':'ماكو أسئلة محسوبة بهالمحاولة.')+'</p></div><div class="score" dir="ltr">'+(n?Math.round(right/n*100)+'%':'')+'</div></div><div class="stats"><div><b>'+num(right)+'</b><span>صحيحة</span></div><div><b style="color:var(--bad)">'+num(wrong.length)+'</b><span>خاطئة</span></div><div><b>'+num(review.length)+'</b><span>خارج الدرجة</span></div></div>'+
- (unanswered?'<p class="notice">باقي '+qty(unanswered)+' ما جاوبتها. النتيجة تخص إجاباتك المسجلة فقط.</p>':'')+
- (n&&!wrong.length?'<h3 class="active">كل إجاباتك المحسوبة صحيحة!</h3>':'')+
+ const card=i=>{const q=Q[i],j=run.answers[i],ok=j===q.k;
+  return '<article class="panel review"><h3>'+topics[q.t].ar+' · السؤال '+num(run.ids.indexOf(i)+1)+'</h3>'+dates(q)+stem(q)+
+  '<div class="'+(!graded(q)?'neutral':ok?'good':'bad')+'">'+(ok?'إجابتك صحيحة':'اختيارك')+answer(q,j)+'</div>'+
+  (graded(q)&&!ok?'<div class="good">الإجابة الصحيحة'+answer(q,q.k)+'</div>':'')+why(q,j)+'</article>'};
+ const group=(title,items,open)=>items.length?'<details '+(open?'open':'')+'><summary>'+title+' ('+num(items.length)+')</summary>'+items.map(card).join('')+'</details>':'';
+ app.innerHTML='<div class="paper result"><section class="panel"><div class="row"><div><h1>'+(n?'نتيجة الامتحان':'ملخّص الإجابات')+'</h1>'+
+ '<p class="muted">'+(n?'درجتك '+num(right)+' من '+num(n):'لا تتوفّر إجابات موثّقة لهذه الأسئلة بعد.')+'</p></div>'+
+ (n?'<div class="score" dir="ltr">'+Math.round(right/n*100)+'%</div>':'')+'</div>'+
+ (n?'<div class="stats"><div><b>'+num(right)+'</b><span>صحيحة</span></div><div><b style="color:var(--bad)">'+num(wrong.length)+'</b><span>خاطئة</span></div></div>':'')+
+ (n&&review.length?'<p class="muted">أجبت عن '+qty(answered.length)+'، وتوفّر تصحيح موثّق لـ'+qty(n)+' منها. بقيت الإجابات الأخرى للمراجعة.</p>':'')+
+ (unanswered?'<p class="notice">لم تجب بعد عن '+qty(unanswered)+'. يمكنك إكمال المحاولة أدناه.</p>':'')+
  '<div class="row nav">'+(wrong.length?btn('إعادة الأخطاء فقط ('+num(wrong.length)+')','retry','primary'):'')+(unanswered?btn('إكمال الباقي','continue'):'')+btn('اختيار المحاضرات','home')+'</div></section>'+
- (wrong.length?'<details open><summary>الأسئلة اللي أخطأت بيها ('+num(wrong.length)+')</summary>'+wrong.map(card).join('')+'</details>':'')+
- (review.length?'<details '+(!n?'open':'')+'><summary>أسئلة خارج الدرجة ('+num(review.length)+')</summary>'+review.map(card).join('')+'</details>':'')+'</div>';moveTop()
+ group('الإجابات الخاطئة',wrong,true)+group('الإجابات الصحيحة',scored.filter(i=>run.answers[i]===Q[i].k),false)+group('إجابات للمراجعة',review,!n)+'</div>';moveTop()
 }
 app.onclick=e=>{
  const b=e.target.closest('button[data-do]');if(!b||b.disabled)return;
@@ -142,15 +185,50 @@ app.onclick=e=>{
  if(action==='home')home();
  if(action==='start'){
  const ids=selected(),begin=()=>start(ids);
- if(run&&!run.done)dialog('بدء امتحان جديد؟','<p>راح تحل المحاولة الجديدة محل الامتحان المحفوظ.</p>','ابدأ من جديد',begin);else begin()
+ if(run&&!run.done)dialog('بدء امتحان جديد؟','<p>ستحلّ المحاولة الجديدة محلّ الامتحان المحفوظ.</p>','ابدأ من جديد',begin);else begin()
  }
  if(action==='resume')run.done?result():quiz();
  if(action.startsWith('pick')&&view==='quiz'){const id=run.ids[run.at],j=+action.slice(4);if(run.answers[id]!=null||!Q[id].o[j])return;run.answers[id]=j;persist();quiz(true)}
  if(action==='prev'&&run.at){run.at--;persist();quiz()}
  if(action==='next'&&run.answers[run.ids[run.at]]!=null){if(run.at===run.ids.length-1)result();else{run.at++;persist();quiz()}}
- if(action==='finish')dialog('إنهاء الامتحان الآن؟','<p>راح تنحسب الأسئلة اللي جاوبتها فقط، وتگدر تكمل الباقي من صفحة النتيجة.</p>','عرض النتيجة',result);
+ if(action==='finish')dialog('إنهاء الامتحان الآن؟','<p>سيظهر ملخّص إجاباتك الآن. يمكنك إكمال الأسئلة المتبقية من صفحة النتيجة.</p>','عرض النتيجة',result);
  if(action==='retry')start(outcome().wrong,true);
  if(action==='continue'){run.done=false;run.at=run.ids.findIndex(i=>run.answers[i]==null);persist();quiz()}
 };
 home();
 
+
+// This is a visit total, not an identity tracker. Polling never creates a visit.
+function installCounter(){
+ const field=$('total'),control=$('visits');
+ if(!control||!field||typeof location==='undefined')return;
+ const endpoint='https://sajad-oral-surgery-4.memorableapricot.chatgpt.site/visits',base=221;
+ let measured=null,nonce=null,busy=false,recorded=false;
+ control.onclick=()=>dialog('عدّاد الزيارات','<p>بدأ العدّاد من قيمة افتتاحية قدرها ٢٢١. '+(measured===null?'تعذّرت قراءة الزيارات الجديدة حالياً.':'الزيارات المسجّلة منذ التفعيل <b>'+num(measured)+'</b>.')+'</p><p>يُسجّل فتح الموقع زيارةً جديدة. لا تؤدي إعادة تحميل الصفحة مباشرةً أو التنقّل بين الأسئلة إلى زيادة العدد. قد يزور الشخص نفسه الموقع أكثر من مرة.</p><p>يُرسل رمز عشوائي مؤقّت لتجنّب تكرار الزيارة عند إعادة الاتصال. تبقى إجاباتك ونتائجك على جهازك.</p>');
+ if(location.origin!=='https://vi36.github.io'){field.textContent='—';return}
+ const nav=performance.getEntriesByType('navigation')[0]?.type;
+ try{
+  const existing=JSON.parse(sessionStorage.getItem('dh.visit')||'null');
+  if((nav==='reload'||nav==='back_forward')&&existing&&Date.now()-existing.time<1800000)nonce=existing.nonce
+ }catch{}
+ if(!nonce){
+  nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+  try{sessionStorage.setItem('dh.visit',JSON.stringify({nonce,time:Date.now()}))}catch{}
+ }
+ async function refresh(){
+  if(busy||document.visibilityState==='hidden')return;
+  busy=true;
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  try{
+   const res=await fetch(endpoint,{method:recorded?'GET':'POST',body:recorded?undefined:nonce,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
+   if(!res.ok)throw Error();
+   const data=await res.json();
+   if(!Number.isSafeInteger(data.visits)||data.visits<0)throw Error();
+   measured=data.visits;recorded=true;field.textContent=num(base+measured);
+   control.setAttribute('aria-label','عدّاد الزيارات '+field.textContent+'، البداية ٢٢١. عرض التفاصيل')
+  }catch{if(measured===null)field.textContent='—'}
+  finally{clearTimeout(timer);busy=false}
+ }
+ refresh();setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);window.addEventListener('online',refresh)
+}
+installCounter()
