@@ -58,7 +58,7 @@ footer{justify-content:center}
 #visits{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);color:var(--muted);border-radius:24px;font-size:.875rem;padding:5px 13px;white-space:nowrap}
 #visits strong,#visits svg{color:var(--accent)}#visits strong{font-size:1.06rem;font-variant-numeric:tabular-nums}
 
-#visits:hover{background:var(--tint)}
+
 #count:empty{display:none}.explain p{line-height:1.95;margin-top:4px}.explain h3{color:var(--accent)}
 .choice>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
 .result .stats{grid-template-columns:repeat(2,1fr)}.result .stats b{font-size:1.6rem}

@@ -220,36 +220,50 @@ app.onclick=e=>{
 home();
 
 
-// This is a visit total, not an identity tracker. Polling never creates a visit.
+// Only a local completion flag survives registration. Repeated visits read the public estimate.
 function installCounter(){
- const field=$('total'),control=$('visits');
- if(!control||!field||typeof location==='undefined')return;
- const endpoint='https://sajad-oral-surgery-4.memorableapricot.chatgpt.site/visits',base=221;
- let measured=null,nonce=null,busy=false,recorded=false;
- control.onclick=()=>dialog('عدّاد الزيارات','<p>بدأ العدّاد من قيمة افتتاحية قدرها ٢٢١. '+(measured===null?'تعذّرت قراءة الزيارات الجديدة حالياً.':'الزيارات المسجّلة منذ التفعيل <b>'+num(measured)+'</b>.')+'</p><p>يُسجّل فتح الموقع زيارةً جديدة. لا تؤدي إعادة تحميل الصفحة مباشرةً أو التنقّل بين الأسئلة إلى زيادة العدد. قد يزور الشخص نفسه الموقع أكثر من مرة.</p><p>يُرسل رمز عشوائي مؤقّت لتجنّب تكرار الزيارة عند إعادة الاتصال. تبقى إجاباتك ونتائجك على جهازك.</p>');
+ const field=$('total');
+ if(!field||typeof location==='undefined')return;
  if(location.origin!=='https://vi36.github.io'){field.textContent='—';return}
- const nav=performance.getEntriesByType('navigation')[0]?.type;
- try{
-  const existing=JSON.parse(sessionStorage.getItem('dh.visit')||'null');
-  if((nav==='reload'||nav==='back_forward')&&existing&&Date.now()-existing.time<1800000)nonce=existing.nonce
- }catch{}
- if(!nonce){
-  nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
-  try{sessionStorage.setItem('dh.visit',JSON.stringify({nonce,time:Date.now()}))}catch{}
+ const endpoint='https://sajad-oral-surgery-4.memorableapricot.chatgpt.site/users';
+ const key='dental-hub.browser.v1';
+ let recorded=false,busy=false,pending=null,latest=0;
+ function registration(){
+  if(recorded)return;
+  try{
+   let value=localStorage.getItem(key);
+   if(value==='done'){recorded=true;return}
+   if(/^[a-f0-9]{32}$/.test(value))return value;
+   pending ||= Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+   localStorage.setItem(key,pending);
+   return pending
+  }catch{return} // No durable storage: show the count without inflating it on every visit.
+ }
+ async function update(){
+  if(document.visibilityState==='hidden')return;
+  const body=registration();
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  try{
+   const res=await fetch(endpoint,{method:body?'POST':'GET',body,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
+   if(!res.ok)throw Error();
+   const data=await res.json();
+   if(!Number.isSafeInteger(data.users)||data.users<0)throw Error();
+   if(body){
+    recorded=true;pending=null;
+    try{localStorage.setItem(key,'done')}catch{}
+   }
+   latest=Math.max(latest,data.users);
+   field.textContent=num(latest)
+  }finally{clearTimeout(timer)}
  }
  async function refresh(){
   if(busy||document.visibilityState==='hidden')return;
   busy=true;
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
   try{
-   const res=await fetch(endpoint,{method:recorded?'GET':'POST',body:recorded?undefined:nonce,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
-   if(!res.ok)throw Error();
-   const data=await res.json();
-   if(!Number.isSafeInteger(data.visits)||data.visits<0)throw Error();
-   measured=data.visits;recorded=true;field.textContent=num(base+measured);
-   control.setAttribute('aria-label','عدّاد الزيارات '+field.textContent+'. عرض التفاصيل')
-  }catch{if(measured===null)field.textContent='—'}
-  finally{clearTimeout(timer);busy=false}
+   if(!recorded&&navigator.locks?.request)await navigator.locks.request(key,update);
+   else await update()
+  }catch{if(!latest)field.textContent='—'}
+  finally{busy=false}
  }
  refresh();setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);window.addEventListener('online',refresh)
 }
