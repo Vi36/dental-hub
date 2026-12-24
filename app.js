@@ -37,29 +37,45 @@ function dialog(title,body,yes,doit){
 function theme(on){document.documentElement.classList.toggle('dark',!!on);$('theme').innerHTML=icon(on?'sun':'moon')}
 theme(read('dark'));$('theme').onclick=()=>{const on=!document.documentElement.classList.contains('dark');theme(on);save('dark',on)};
 $('mark').innerHTML=icon('tooth',30);$('info').innerHTML=icon('info');
-$('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>أسئلة وزارية في جراحة الفم للمرحلة الرابعة. يعرض الموقع السنوات والأدوار كما وردت، ويتغيّر ترتيب الخيارات في كل محاولة جديدة. عند الإشارة إلى أكثر من خيار، تتبع الحروف الترتيب الظاهر أمامك. قُسّمت الأبواب المشتركة حسب الموضوع.</p><p>التصحيح والشرح مبنيان على ١١ ملفاً من محاضرات الجامعة. يظهر اسم الملف ورقم صفحة PDF بعد الإجابة. بعض الإجابات مستنتجة من الجدول أو من مقارنة الخيارات، وتظهر ملاحظات الصياغة والاختلاف باللون الكهرماني.</p><p>تستند الإجابات إلى محاضرات الجامعة. إذا لم يتوفّر جواب موثّق، يُحفظ اختيارك للمراجعة دون اعتباره خطأ.</p><p>للمذاكرة فقط. لا تستخدم خيارات الامتحان أو الشرح كتعليمات علاجية.</p><small style="display:block;margin-top:1.1rem;text-align:center;color:var(--muted);font-size:.875rem;font-weight:400;line-height:1.7">يهدى ثواب هذا العمل إلى المرحوم كاظم دشر<span style="display:block;margin-top:.35rem;font-size:.78rem;opacity:.74">(الفاتحة)</span></small>');
+$('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ بنك جراحة الفم للمرحلة الرابعة ٣٠٢ سؤال وزاري و٨٠ سؤالاً إثرائياً. الأسئلة الإثرائية تمارين جديدة مبنيّة على محاضرات نصف السنة الـ١١ وتحاكي نمط الوزاري. تظهر بوسم «إثرائي» لتمييزها عن الأسئلة الوزارية الأصلية.</p><p>تظهر السنوات والأدوار مع الأسئلة الوزارية عند توفّرها، ويتغيّر ترتيب الخيارات في كل محاولة جديدة. عند الإشارة إلى أكثر من خيار، تتبع الحروف الترتيب الظاهر أمامك. قُسّمت الأبواب المشتركة حسب الموضوع.</p><p>التصحيح والشرح مبنيان على ١١ ملفاً من محاضرات الجامعة. يظهر اسم الملف ورقم صفحة PDF بعد الإجابة. بعض الإجابات مستنتجة من الجدول أو من مقارنة الخيارات، وتظهر ملاحظات الصياغة والاختلاف باللون الكهرماني.</p><p>تستند الإجابات إلى محاضرات الجامعة. إذا لم يتوفّر جواب موثّق، يُحفظ اختيارك للمراجعة دون اعتباره خطأ.</p><p>للمذاكرة فقط. لا تستخدم خيارات الامتحان أو الشرح كتعليمات علاجية.</p><small style="display:block;margin-top:1.1rem;text-align:center;color:var(--muted);font-size:.875rem;font-weight:400;line-height:1.7">يهدى ثواب هذا العمل إلى المرحوم كاظم دشر<span style="display:block;margin-top:.35rem;font-size:.78rem;opacity:.74">(الفاتحة)</span></small>');
 const graded=q=>Number.isInteger(q.k);
 const topics=TOP.map((t,i)=>{let qs=Q.filter(q=>q.t===i);return {ar:t[0],en:t[1],ic:t[2],keywords:t.join(' '),n:qs.length,g:qs.filter(graded).length}});
 const midTopics=[0,22,23,1,2,3,4,6,7,8,10],allTopics=[0,22,23,...TOP.map((_,i)=>i).slice(1,22)];
 let mid=true,run=read('run'),picked=new Set(read('picked24')||[]),filter='',view='home',visible=[],stored=true;
-const selected=()=>Q.map((q,i)=>i).filter(i=>picked.has(Q[i].t));
+const modes=[['official','وزارية فقط'],['practice','إثرائية فقط'],['mixed','وزارية وإثرائية']];
+const savedMode=read('mode');
+let mode=modes.some(([key])=>key===savedMode)?savedMode:'mixed';
+const eligible=(q,key=mode)=>key==='mixed'||(key==='practice')===!!q.extra;
+const selected=()=>Q.map((_,i)=>i).filter(i=>picked.has(Q[i].t)&&eligible(Q[i]));
+function modePicker(){
+ return '<fieldset class="modes" id="modes" aria-describedby="modeHint"><legend>نوع الأسئلة</legend><div class="modeGrid">'+
+ modes.map(([key,label])=>'<label><input type="radio" name="bankMode" value="'+key+'" '+(key===mode?'checked':'')+'><span><b>'+label+'</b><small id="size-'+key+'"></small></span></label>').join('')+
+ '</div><p id="modeHint">الأسئلة الإثرائية تحاكي نمط الوزاري، وتتوفّر لمحاضرات نصف السنة الـ١١ فقط.</p></fieldset>'
+}
 function moveTop(){window.scrollTo(0,0);const el=app.querySelector('h1');if(el){el.tabIndex=-1;el.focus({preventScroll:true});el.style.outline='none'}}
 function home(){
  mid=true; picked=new Set([...picked].filter(i=>midTopics.includes(i)));
  view='home';document.body.className='choosing';filter='';
- app.innerHTML='<section class="hero">'+$('drawing').innerHTML+'<div class="inline eyebrow">'+icon('book')+' المرحلة الرابعة <i></i> الأسئلة الوزارية</div><h1>اختر المحاضرات</h1><p>حدّد محاضرة أو أكثر للتدرّب على أسئلتها الوزارية.</p></section>'+
+ app.innerHTML='<section class="hero">'+$('drawing').innerHTML+'<div class="inline eyebrow">'+icon('book')+' المرحلة الرابعة <i></i> جراحة الفم</div><h1>اختر المحاضرات</h1><p>تدرّب على الأسئلة الوزارية أو الإثرائية بنمط الوزاري، أو اجمع بينهما.</p></section>'+
  (run?'<div class="panel row resume"><strong>'+(run.done?'آخر نتيجة':('امتحان محفوظ · '+num(Object.keys(run.answers).length)+' من '+num(run.ids.length)))+'</strong>'+btn(run.done?'عرض النتيجة':'استكمال الامتحان','resume')+'</div>':'')+
- '<div class="layout"><section class="catalog"><label class="toggle mid"><span class="inline">'+icon('book',21)+'محاضرات نصف السنة فقط <span class="badge">١١</span></span><input type="checkbox" role="switch" id="mid" checked></label><div class="bar row"><label class="search inline">'+icon('search')+'<input type="search" placeholder="ابحث عن محاضرة..." aria-label="ابحث عن محاضرة" id="find"></label><button id="all" class="inline link" data-do="all"></button></div><div class="list" id="list"></div></section>'+
+ '<div class="layout"><section class="catalog"><label class="toggle mid"><span class="inline">'+icon('book',21)+'محاضرات نصف السنة فقط <span class="badge">١١</span></span><input type="checkbox" role="switch" id="mid" checked></label>'+modePicker()+'<div class="bar row"><label class="search inline">'+icon('search')+'<input type="search" placeholder="ابحث عن محاضرة..." aria-label="ابحث عن محاضرة" id="find"></label><button id="all" class="inline link" data-do="all"></button></div><div class="list" id="list"></div></section>'+
  '<aside><div class="panel sum"><h2 class="inline">'+icon('clip',24)+'ملخص الامتحان</h2><div class="stats"><div><b id="tn"></b><span>المحاضرات</span></div><div><b id="qn"></b><span>الأسئلة</span></div></div><div class="muted" id="count" aria-live="polite"></div><button class="primary" data-do="start" id="start">ابدأ الامتحان</button></div><div class="note inline">'+icon('info',18)+'<span>يتغيّر ترتيب الخيارات عند بدء محاولة جديدة.</span></div></aside></div>';
  $('mid').checked=true;
+ $('modes').onchange=e=>{mode=e.target.value;save('mode',mode);catalog()};
  $('mid').onchange=e=>{mid=e.target.checked;if(mid)picked=new Set([...picked].filter(i=>midTopics.includes(i)));catalog()};
  $('find').oninput=e=>{filter=e.target.value;catalog()};
  catalog();moveTop()
 }
 const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').trim();
 function catalog(){
- visible=(mid?midTopics:allTopics).filter(i=>norm(topics[i].keywords).includes(norm(filter)));
- $('list').innerHTML=visible.map(i=>{const t=topics[i];return '<label class="lecture"><input type="checkbox" value="'+i+'" '+(picked.has(i)?'checked':'')+'><span class="symbol c'+[0,1,2,3,4,1,3,0,4,2,2][i%11]+'">'+icon(t.ic,25)+'</span><span><strong>'+t.ar+'</strong><span class="en" dir="ltr" lang="en">'+t.en+'</span><span class="meta">'+qty(t.n)+'</span></span><span class="check">'+icon('check',18)+'</span></label>'}).join('')||'<p class="panel empty">لا توجد محاضرات مطابقة. جرّب كلمة أخرى أو غيّر خيارات التصفية.</p>';
+ const scope=mid?midTopics:allTopics;
+ const pool=Q.filter(q=>scope.includes(q.t));
+ for(const [key] of modes)$('size-'+key).textContent=qty(pool.filter(q=>eligible(q,key)).length);
+ const sizes=Array(TOP.length).fill(0);
+ for(const q of pool)if(eligible(q))sizes[q.t]++;
+ picked=new Set([...picked].filter(i=>sizes[i]));
+ visible=scope.filter(i=>sizes[i]&&norm(topics[i].keywords).includes(norm(filter)));
+ $('list').innerHTML=visible.map(i=>{const t=topics[i];return '<label class="lecture"><input type="checkbox" value="'+i+'" '+(picked.has(i)?'checked':'')+'><span class="symbol c'+[0,1,2,3,4,1,3,0,4,2,2][i%11]+'">'+icon(t.ic,25)+'</span><span><strong>'+t.ar+'</strong><span class="en" dir="ltr" lang="en">'+t.en+'</span><span class="meta">'+qty(sizes[i])+'</span></span><span class="check">'+icon('check',18)+'</span></label>'}).join('')||'<p class="panel empty">لا توجد محاضرات مطابقة. جرّب كلمة أخرى أو غيّر خيارات التصفية.</p>';
  $('list').onchange=e=>{let i=+e.target.value;if(e.target.checked)picked.add(i);else picked.delete(i);counts()};counts()
 }
 function counts(){
@@ -75,7 +91,7 @@ function start(ids,retry=false){
  for(const i of ids)orders[i]=shuffle(Q[i],run?.orders?.[i]);
  run={ids,orders,answers:{},at:0,done:false,retry};persist();quiz()
 }
-const dates=q=>'<div class="inline tags">'+(q.y.length?q.y.map(d=>'<span class="chip">'+d.split('-')[0]+(d.includes('-')?' · الدور '+(d.endsWith('1')?'الأول':'الثاني'):'')+'</span>').join(''):'<span class="chip">السنة غير مذكورة</span>')+'</div>';
+const dates=q=>q.extra?'<div class="inline tags"><span class="chip training">إثرائي · بنمط الوزاري</span></div>':'<div class="inline tags"><span class="chip">وزاري</span>'+(q.y.length?q.y.map(d=>'<span class="chip">'+d.split('-')[0]+(d.includes('-')?' · الدور '+(d.endsWith('1')?'الأول':'الثاني'):'')+'</span>').join(''):'<span class="chip">السنة غير مذكورة</span>')+'</div>';
 const stem=q=>'<div lang="en" dir="ltr" class="stem">'+safe(q.q)+'</div>';
 // run.answers always stores the original option index. Only these display functions use letters.
 const original=q=>q.o.map((_,i)=>i);
@@ -184,7 +200,13 @@ app.onclick=e=>{
  if(action==='all'){const clear=visible.every(i=>picked.has(i));visible.forEach(i=>clear?picked.delete(i):picked.add(i));catalog()}
  if(action==='home')home();
  if(action==='start'){
- const ids=selected(),begin=()=>start(ids);
+ const ids=selected();
+ if(ids.some(i=>Q[i].extra)&&ids.some(i=>!Q[i].extra)){
+  for(let i=ids.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]
+  }
+ }
+ const begin=()=>start(ids);
  if(run&&!run.done)dialog('بدء امتحان جديد؟','<p>ستحلّ المحاولة الجديدة محلّ الامتحان المحفوظ.</p>','ابدأ من جديد',begin);else begin()
  }
  if(action==='resume')run.done?result():quiz();
@@ -225,7 +247,7 @@ function installCounter(){
    const data=await res.json();
    if(!Number.isSafeInteger(data.visits)||data.visits<0)throw Error();
    measured=data.visits;recorded=true;field.textContent=num(base+measured);
-   control.setAttribute('aria-label','عدّاد الزيارات '+field.textContent+'، البداية ٢٢١. عرض التفاصيل')
+   control.setAttribute('aria-label','عدّاد الزيارات '+field.textContent+'. عرض التفاصيل')
   }catch{if(measured===null)field.textContent='—'}
   finally{clearTimeout(timer);busy=false}
  }
