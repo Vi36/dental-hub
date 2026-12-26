@@ -36,25 +36,34 @@ function dialog(title,body,yes,doit){
  $('actions').innerHTML=(yes?btn('إلغاء','dismiss'):'')+btn(yes||'فهمت','ok','primary');
  $('actions').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('dialog').close();if(b.dataset.do==='ok'&&doit)doit()};$('dialog').showModal()
 }
-const palettes=['light','dark','black','pink'];
+const palettes=['light','pink','dark','black'];
 const settings={
- appearance:['فاتح','داكن','أسود','وردي'],
- arabic:['القاهرة','نوتو سانس','نوتو نسخ'],
+ appearance:['فاتح','وردي','داكن','أسود'],
+ arabic:['الخط الأول','الخط الثاني','الخط الثالث'],
  english:['Inter','Nunito','Lora']
 };
 const current={
  appearance:Math.max(0,palettes.indexOf(readGlobal('appearance')||(readGlobal('dark')?'dark':'light'))),
  arabic:readGlobal('arabic'),english:readGlobal('english')
 };
-for(const key of ['arabic','english'])if(![0,1,2].includes(current[key]))current[key]=0;
+for(const key of ['arabic','english'])if(![0,1,2].includes(current[key]))current[key]=key==='arabic'?2:1;
+const sizes={};
+for(const lang of ['ar','en']){
+ const saved=readGlobal(lang+'Size');
+ sizes[lang]=Number.isInteger(saved)&&saved>=80&&saved<=150?saved:100;
+}
 function applyAppearance(){
  const root=document.documentElement, i=current.appearance;
- root.classList.toggle('dark',i===1||i===2);
- root.classList.toggle('black',i===2);
- root.classList.toggle('pink',i===3);
+ root.classList.toggle('dark',i>=2);
+ root.classList.toggle('black',i===3);
+ root.classList.toggle('pink',i===1);
+ root.style.setProperty('--ar-size',sizes.ar/100);
+ root.style.setProperty('--en-size',sizes.en/100);
+ root.style.setProperty('--header-scale',sizes.ar/100);
+ root.setAttribute('data-large-en',String(sizes.en>110));
  root.setAttribute('data-ar',current.arabic);
  root.setAttribute('data-en',current.english);
- document.querySelector('meta[name="theme-color"]').content=['#f6f7f9','#101f23','#000000','#fff5f8'][i]
+ document.querySelector('meta[name="theme-color"]').content=['#f6f7f9','#fff5f8','#101f23','#000000'][i]
 }
 applyAppearance();
 paths.palette='M12 2a10 10 0 1 0 0 20c3 0 3-2 2-3.6C13 16 14 15 16 15h2c3 0 4-2 4-4C22 6 17 2 12 2ZM7 10h.4M11 6.7h.4M16 8h.4M6.7 14.8h.4';
@@ -65,15 +74,47 @@ function settingGroup(key,title){
   return '<button data-pref="'+key+'" data-index="'+i+'" aria-pressed="'+(current[key]===i)+'">'+sample+label+'</button>'
  }).join('')+'</div></fieldset>'
 }
+function sizeControl(lang){
+ const label=lang==='ar'?'العربي':'الإنجليزي';
+ return '<div class="scaleRow"><span>حجم الخط '+label+'</span><div dir="ltr" class="stepper" data-size="'+lang+'">'+
+ '<button aria-label="تصغير الخط '+label+'" data-step="-10">−</button>'+
+ '<output aria-live="polite"></output><button aria-label="تكبير الخط '+label+'" data-step="10">+</button></div></div>'
+}
+function preview(){
+ const choices=['Incisors','Canines','Premolars','Molars'];
+ return '<section class="example" aria-label="معاينة مباشرة"><div class="demoTitle">معاينة السؤال</div>'+
+ '<div class="stem" lang="en" dir="ltr">Which teeth are used for cutting food?</div>'+
+ '<div class="demoGrid" dir="ltr" lang="en">'+choices.map((o,i)=>'<div class="choice"><span class="letter">'+abc[i]+'</span><span>'+o+'</span></div>').join('')+'</div>'+
+ '<div class="demoExplanation">تساعد القواطع على تقطيع الطعام عند العضّ.</div></section>'
+}
 $('theme').onclick=()=>{
- dialog('تعديل الألوان والخط',settingGroup('appearance','المظهر')+settingGroup('arabic','الخط العربي')+settingGroup('english','الخط الإنجليزي'));
+ const content=settingGroup('appearance','المظهر')+settingGroup('arabic','الخط العربي')+sizeControl('ar')+
+  settingGroup('english','الخط الإنجليزي')+sizeControl('en')+preview();
+ dialog('تعديل الألوان والخط','<div class="customize">'+content+'</div>');
+ $('dialog').scrollTop=0;
  $('actions').innerHTML=btn('تم','dismiss','primary');
- $('message').querySelectorAll('[data-pref]').forEach(b=>b.onclick=()=>{
+ const box=$('message');
+ box.querySelectorAll('[data-pref]').forEach(b=>b.onclick=()=>{
   const key=b.dataset.pref,i=Number(b.dataset.index);
   current[key]=i;
   saveGlobal(key,key==='appearance'?palettes[i]:i);
   applyAppearance();
   for(const other of b.parentElement.children)other.setAttribute('aria-pressed',String(other===b))
+ });
+ box.querySelectorAll('[data-size]').forEach(group=>{
+  const lang=group.dataset.size;
+  function refreshSize(){
+   group.querySelector('output').textContent=sizes[lang]+'%';
+   for(const b of group.querySelectorAll('button')){
+    const step=Number(b.dataset.step);
+    b.disabled=step<0?sizes[lang]<=80:sizes[lang]>=150;
+    b.onclick=()=>{
+     sizes[lang]=Math.max(80,Math.min(150,sizes[lang]+step));
+     saveGlobal(lang+'Size',sizes[lang]);applyAppearance();refreshSize()
+    }
+   }
+  }
+  refreshSize()
  })
 };
 $('mark').innerHTML=icon('tooth',30);$('info').innerHTML=icon('info');
