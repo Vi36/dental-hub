@@ -70,7 +70,7 @@ function subjectCard(key,ic,color,title,english,caption){
 }
 function subjects(){
  $('visits').hidden=false;
- document.body.className='';
+ document.body.className='landing';
  $('course').textContent='طب الأسنان';
  $('info').onclick=()=>dialog('عن Dental Hub','<p>اختر المادة ثم نوع الأسئلة والمحاضرات. تُحفظ آخر محاولة لكل مادة على هذا المتصفح. عند الخطأ يظهر تفسير قصير للسؤال مع شرح الإجابة ومصدرها.</p><p>الموقع للمذاكرة فقط. الأسئلة والشروح ليست تعليمات علاجية.</p>'+dedication);
  app.innerHTML='<section class="hero">'+$('drawing').innerHTML+'<div class="inline eyebrow">'+icon('book')+' طب الأسنان <i></i> المرحلة الرابعة</div><h1>اختر المادة</h1></section>'+
@@ -109,7 +109,7 @@ function openSubject(key){
  const read=k=>readGlobal(prefix+k),save=(k,v)=>saveGlobal(prefix+k,v);
  const name=ped?'طب أسنان الأطفال':'جراحة عامة';
  $('course').textContent=name;
- if(ped)$('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ الامتحان الفصلي ٢٠ سؤالًا من ورقة الدكتورة مع أرقامها الأصلية. يتغيّر ترتيب الأسئلة والخيارات مع كل محاولة. الأسئلة الإثرائية تمارين مستقلة من المحاضرات التسع.</p><p>الحلول مبنية على محاضرات الجامعة، وورقة الأسئلة لا تتضمّن مفتاح تصحيح. يبيّن كل سؤال اسم الملف ورقم الصفحة أو الشريحة، مع ملاحظة عند الاستنتاج أو الالتباس.</p><p>للمذاكرة فقط. الأسئلة والشروح ليست تعليمات علاجية.</p>'+dedication);
+ if(ped)$('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ الامتحان الفصلي ٢٠ سؤالًا من ورقة الدكتورة مع أرقامها الأصلية. يتغيّر ترتيب الأسئلة والخيارات مع كل محاولة. أُضيف ٧٠ سؤالًا إثرائيًا من المحاضرات التسع. اختر «الاثنان معًا» للتدرّب على عشرة أسئلة لكل محاضرة.</p><p>الحلول مبنية على محاضرات الجامعة، وورقة الأسئلة لا تتضمّن مفتاح تصحيح. يبيّن كل سؤال اسم الملف ورقم الصفحة أو الشريحة، مع ملاحظة عند الاستنتاج أو الالتباس.</p><p>للمذاكرة فقط. الأسئلة والشروح ليست تعليمات علاجية.</p>'+dedication);
  else $('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ بنك جراحة الفم للمرحلة الرابعة ٣٠٢ سؤال وزاري و٨٠ سؤالاً إثرائياً. الأسئلة الإثرائية تمارين جديدة مبنيّة على محاضرات نصف السنة الـ١١ وتحاكي نمط الوزاري. تظهر بوسم «إثرائي» لتمييزها عن الأسئلة الوزارية الأصلية.</p><p>تظهر السنوات والأدوار مع الأسئلة الوزارية عند توفّرها، ويتغيّر ترتيب الأسئلة والخيارات في كل محاولة جديدة. عند الإشارة إلى أكثر من خيار، تتبع الحروف الترتيب الظاهر أمامك. قُسّمت الأبواب المشتركة حسب الموضوع.</p><p>التصحيح والشرح مبنيان على ١١ ملفاً من محاضرات الجامعة. يظهر اسم الملف ورقم صفحة PDF بعد الإجابة. بعض الإجابات مستنتجة من الجدول أو من مقارنة الخيارات، وتظهر ملاحظات الصياغة والاختلاف باللون الكهرماني.</p><p>تستند الإجابات إلى محاضرات الجامعة. إذا لم يتوفّر جواب موثّق، يُحفظ اختيارك للمراجعة دون اعتباره خطأ.</p><p>للمذاكرة فقط. لا تستخدم خيارات الامتحان أو الشرح كتعليمات علاجية.</p>'+dedication);
 const graded=q=>Number.isInteger(q.k);
 const topics=TOP.map((t,i)=>{let qs=Q.filter(q=>q.t===i);return {ar:t[0],en:t[1],ic:t[2],keywords:t.join(' '),n:qs.length,g:qs.filter(graded).length}});
@@ -118,7 +118,7 @@ const midTopics=ped?allTopics:[0,22,23,1,2,3,4,6,7,8,10];
 let mid=true,run=read('run'),picked=new Set(),filter='',view='home',visible=[],stored=true;
 const modes=ped?[['official','أسئلة الامتحان الفصلي'],['practice','أسئلة إثرائية'],['mixed','الاثنان معًا']]:[['official','وزارية فقط'],['practice','إثرائية فقط'],['mixed','وزارية وإثرائية']];
 const savedMode=read('mode');
-let mode=modes.some(([key])=>key===savedMode)?savedMode:ped?'official':'mixed';
+let mode=modes.some(([key])=>key===savedMode)?savedMode:'mixed';
 const eligible=(q,key=mode)=>key==='mixed'||(key==='practice')===!!q.extra;
 const selected=()=>Q.map((_,i)=>i).filter(i=>picked.has(Q[i].t)&&eligible(Q[i]));
 function modePicker(){
@@ -282,7 +282,7 @@ function result(){
  (n?'<div class="stats"><div><b>'+num(right)+'</b><span>صحيحة</span></div><div><b style="color:var(--bad)">'+num(wrong.length)+'</b><span>خاطئة</span></div></div>':'')+
  (n&&review.length?'<p class="muted">أجبت عن '+qty(answered.length)+'، وتوفّر تصحيح موثّق لـ'+qty(n)+' منها. بقيت الإجابات الأخرى للمراجعة.</p>':'')+
  (unanswered?'<p class="notice">لم تجب بعد عن '+qty(unanswered)+'. يمكنك إكمال المحاولة أدناه.</p>':'')+
- '<div class="row nav">'+(wrong.length?btn('إعادة الأخطاء فقط ('+num(wrong.length)+')','retry','primary'):'')+(unanswered?btn('إكمال الباقي','continue'):'')+btn('اختيار المحاضرات','home')+'</div></section>'+
+ '<div class="row nav">'+(wrong.length?btn('إعادة الأخطاء فقط ('+num(wrong.length)+')','retry','primary'):'')+(unanswered?btn('إكمال الباقي','continue'):'')+btn('العودة إلى الصفحة الرئيسية','home','primary returnHome')+'</div></section>'+
  group('الإجابات الخاطئة',wrong,true)+group('الإجابات الصحيحة',scored.filter(i=>run.answers[i]===Q[i].k),false)+group('إجابات للمراجعة',review,!n)+'</div>';moveTop()
 }
 app.onclick=e=>{
