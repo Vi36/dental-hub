@@ -36,34 +36,61 @@ function dialog(title,body,yes,doit){
  $('actions').innerHTML=(yes?btn('إلغاء','dismiss'):'')+btn(yes||'فهمت','ok','primary');
  $('actions').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('dialog').close();if(b.dataset.do==='ok'&&doit)doit()};$('dialog').showModal()
 }
-const appearances=['light','dark','black'], labels=['فاتح','داكن','أسود'];
-function theme(value){
- const index=appearances.indexOf(value);
- const root=document.documentElement;
- root.classList.toggle('dark',index>0);
- root.classList.toggle('black',index===2);
- document.querySelector('meta[name="theme-color"]').content=['#f6f7f9','#101f23','#000000'][index];
- $('theme').innerHTML=icon(['sun','moon','eclipse'][index]);
- $('theme').title='المظهر الحالي · '+labels[index];
- $('theme').setAttribute('aria-label','تغيير المظهر، الحالي '+labels[index]);
+const palettes=['light','dark','black','pink'];
+const settings={
+ appearance:['فاتح','داكن','أسود','وردي'],
+ arabic:['القاهرة','نوتو سانس','نوتو نسخ'],
+ english:['Inter','Nunito','Lora']
+};
+const current={
+ appearance:Math.max(0,palettes.indexOf(readGlobal('appearance')||(readGlobal('dark')?'dark':'light'))),
+ arabic:readGlobal('arabic'),english:readGlobal('english')
+};
+for(const key of ['arabic','english'])if(![0,1,2].includes(current[key]))current[key]=0;
+function applyAppearance(){
+ const root=document.documentElement, i=current.appearance;
+ root.classList.toggle('dark',i===1||i===2);
+ root.classList.toggle('black',i===2);
+ root.classList.toggle('pink',i===3);
+ root.setAttribute('data-ar',current.arabic);
+ root.setAttribute('data-en',current.english);
+ document.querySelector('meta[name="theme-color"]').content=['#f6f7f9','#101f23','#000000','#fff5f8'][i]
 }
-paths.eclipse='M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20M9 4v16M6 6v12';
-let appearance=readGlobal('appearance');
-if(!appearances.includes(appearance))appearance=readGlobal('dark')?'dark':'light';
-theme(appearance);
+applyAppearance();
+paths.palette='M12 2a10 10 0 1 0 0 20c3 0 3-2 2-3.6C13 16 14 15 16 15h2c3 0 4-2 4-4C22 6 17 2 12 2ZM7 10h.4M11 6.7h.4M16 8h.4M6.7 14.8h.4';
+$('theme').innerHTML=icon('palette',22)+'<span>تعديل الألوان والخط</span>';
+function settingGroup(key,title){
+ return '<fieldset class="pref"><legend>'+title+'</legend><div class="prefOptions '+key+'">'+settings[key].map((label,i)=>{
+  const sample=key==='appearance'?'<span class="swatch '+palettes[i]+'"></span>':'';
+  return '<button data-pref="'+key+'" data-index="'+i+'" aria-pressed="'+(current[key]===i)+'">'+sample+label+'</button>'
+ }).join('')+'</div></fieldset>'
+}
 $('theme').onclick=()=>{
- dialog('المظهر','<div class="appearances">'+appearances.map((v,i)=>
-  '<button data-theme="'+v+'" aria-pressed="'+(appearance===v)+'"><span class="sample '+v+'"></span>'+labels[i]+'</button>').join('')+'</div>');
- $('actions').innerHTML=btn('إغلاق','dismiss');
- $('message').querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{
-  appearance=b.dataset.theme;
-  theme(appearance);saveGlobal('appearance',appearance);$('dialog').close()
+ dialog('تعديل الألوان والخط',settingGroup('appearance','المظهر')+settingGroup('arabic','الخط العربي')+settingGroup('english','الخط الإنجليزي'));
+ $('actions').innerHTML=btn('تم','dismiss','primary');
+ $('message').querySelectorAll('[data-pref]').forEach(b=>b.onclick=()=>{
+  const key=b.dataset.pref,i=Number(b.dataset.index);
+  current[key]=i;
+  saveGlobal(key,key==='appearance'?palettes[i]:i);
+  applyAppearance();
+  for(const other of b.parentElement.children)other.setAttribute('aria-pressed',String(other===b))
  })
 };
 $('mark').innerHTML=icon('tooth',30);$('info').innerHTML=icon('info');
 const channel = document.querySelector('footer a');
 const dedication = '<small style="display:block;margin-top:1.1rem;text-align:center;color:var(--muted);font-size:.875rem;font-weight:400;line-height:1.7">يهدى ثواب هذا العمل إلى المرحوم كاظم دشر<span style="display:block;margin-top:.35rem;font-size:.78rem;opacity:.74">(الفاتحة)</span></small>';
-function moveTop(){window.scrollTo(0,0);const el=app.querySelector('h1');if(el){el.tabIndex=-1;el.focus({preventScroll:true});el.style.outline='none'}}
+// Keep the footer clear of the actual toolbar height, including iOS safe-area padding.
+const barObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
+ for(const {target} of entries)if(target.isConnected)document.documentElement.style.setProperty('--bar-height',Math.ceil(target.getBoundingClientRect().height)+'px')
+}):null;
+function moveTop(){
+ barObserver?.disconnect();
+ const bar=app.querySelector('.sum');
+ if(bar)barObserver?.observe(bar);
+ if(app.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  app.animate([{opacity:.6},{opacity:1}],{duration:170,easing:'ease-out'})
+ }
+ window.scrollTo(0,0);const el=app.querySelector('h1');if(el){el.tabIndex=-1;el.focus({preventScroll:true});el.style.outline='none'}}
 function subjectCard(key,ic,color,title,english,caption){
  const status=key==='pathology'?'<span class="soon">قريبًا</span>':icon('arrow',22);
  return '<button class="panel subject" data-subject="'+key+'"><span class="row"><span class="symbol '+color+'">'+icon(ic,29)+'</span>'+status+'</span><span class="subjectName">'+title+'</span><span class="en" lang="en" dir="ltr">'+english+'</span><span class="meta">'+caption+'</span></button>'
