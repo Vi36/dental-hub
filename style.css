@@ -93,3 +93,36 @@ footer{justify-content:center}
  .modeGrid input:checked+span b:before{content:none}
 }
 @media(max-width:370px){.modeGrid{font-size:.78rem}.modeGrid small{font-size:.74rem}}
+
+.brand{text-align:right}
+.brand small{font-family:inherit;letter-spacing:0}
+a{color:var(--accent);text-underline-offset:4px}
+.subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.subject{text-align:right;display:flex;flex-direction:column;align-items:stretch;padding:25px;transition:border-color .16s,box-shadow .16s}
+.subject:hover{border-color:var(--accent);box-shadow:0 6px 24px #042d3014}
+.subject .row{color:var(--accent);margin-bottom:22px}
+.subject .symbol{width:54px;height:54px;border-radius:16px}
+.subjectName{font-weight:700;font-size:1.38rem;line-height:1.55}
+.subject .en{font-size:1rem}
+.subject .meta{border-top:1px solid var(--line);padding-top:14px;margin-top:20px;font-size:.95rem}
+.soon{background:var(--note);color:var(--amber);font-size:.9rem;padding:3px 13px;border-radius:10px;font-weight:600}
+.back{margin:0 0 10px;display:flex;align-items:center;gap:9px}
+.back:before{content:'';width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.modeGrid.twoModes{grid-template-columns:1fr 1fr}
+.hint{border-inline-start:3px solid var(--accent);padding:5px 14px;margin:16px 0 6px;background:var(--bg);border-radius:9px}
+.ref{overflow-wrap:anywhere}
+.channel{font-weight:700;padding:8px 0}
+@media(max-width:880px){
+ .subjects{gap:11px}.subject{padding:18px}.subjectName{font-size:1.18rem}.subject .en{font-size:.91rem}
+ .subject .meta{font-size:.85rem}
+}
+@media(max-width:720px){
+ .subjects{grid-template-columns:1fr}
+ .subject{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1px 14px;padding:17px}
+ .subject .row{display:contents}.subject .symbol{grid-row:1/4;grid-column:1;width:46px;height:46px;border-radius:14px}
+ .subject .row>svg,.subject .soon{grid-column:3;grid-row:1/4}
+ .subjectName,.subject .en,.subject .meta{grid-column:2;margin:0;padding:0;border:0}
+ .subject .meta{margin-top:4px}.subject .soon{font-size:.79rem;padding:3px 8px}
+}
+@media(max-width:380px){.subject{padding:12px;column-gap:10px}.subject .meta{font-size:.78rem}.subjectName{font-size:1.06rem}.subject .symbol{width:39px;height:41px}.brand{font-size:.94rem}}
+.mark.bad .answerText{background:var(--card);color:var(--good);padding:9px 12px;border-radius:10px}
