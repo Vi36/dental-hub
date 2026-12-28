@@ -132,10 +132,55 @@ function moveTop(){
   app.animate([{opacity:.6},{opacity:1}],{duration:170,easing:'ease-out'})
  }
  window.scrollTo(0,0);const el=app.querySelector('h1');if(el){el.tabIndex=-1;el.focus({preventScroll:true});el.style.outline='none'}}
-function subjectCard(key,ic,color,title,english,caption){
- const status=icon('arrow',22);
- return '<button class="panel subject" data-subject="'+key+'"><span class="row"><span class="symbol '+color+'">'+icon(ic,29)+'</span>'+status+'</span><span class="subjectName">'+title+'</span><span class="en" lang="en" dir="ltr">'+english+'</span><span class="meta">'+caption+'</span></button>'
+Object.assign(paths,{
+ calendar:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2M8 17h2',
+ braces:'M2 9q10-7 20 0M2 15q10 7 20 0M2 12h20M5 10h4v4H5zM15 10h4v4h-4z',
+ gums:'M2 12q5-4 10 0t10 0M4 10C1 2 7 2 12 4c5-2 11-2 8 7M6 13l2 8 4-7 4 7 2-7'
+});
+const exams=[
+ ['surgery','sew','c4','جراحة الفم','Oral Surgery','2026-12-26','أسئلة وزارية وإثرائية'],
+ ['pediatric','baby','c3','طب أسنان الأطفال','Pediatric Dentistry','2026-12-28','أسئلة الامتحان الفصلي وأسئلة إثرائية'],
+ ['pathology','scope','c1','أمراض الفم','Oral Pathology','2026-12-30','وزاري · تجميعة بغداد · امتحانات أخرى · كتاب'],
+ ['operative','tooth','c0','معالجة الأسنان','Operative Dentistry','2027-01-02'],
+ ['prostho','implant','c2','التعويضات السنية','Prosthodontics','2027-01-05'],
+ ['perio','gums','c3','أمراض اللثة','Periodontology','2027-01-09'],
+ ['medicine','heart','c4','الطب العام','General Medicine','2027-01-11'],
+ ['general','sew','c1','الجراحة العامة','General Surgery','2027-01-13'],
+ ['ortho','braces','c0','تقويم الأسنان','Orthodontics','2027-01-16']
+];
+const dayMS=86400000;
+const examEnd=date=>Date.parse(date+'T11:00:00+03:00');
+const iraqDay=ms=>Math.floor((ms+10800000)/dayMS);
+const examDate=date=>new Intl.DateTimeFormat('ar-IQ-u-nu-arab',{timeZone:'Asia/Baghdad',weekday:'long',day:'numeric',month:'long'}).format(new Date(date));
+function examCards(now){
+ const next=exams.findIndex(e=>now<examEnd(e[5]));
+ return exams.map(([key,ic,color,title,english,date,caption],i)=>{
+  const done=now>=examEnd(date),days=iraqDay(examEnd(date))-iraqDay(now);
+  const left=days===1?'باقي يوم واحد':days===2?'باقي يومين':'باقي '+num(days)+(days<11?' أيام':' يومًا');
+  const state=done?'finished':i===next?'upcoming':'later';
+  const label=done?icon('check',19)+'تم':i===next?'الامتحان القادم':left;
+  return '<button class="panel subject exam '+state+'" data-subject="'+key+'">'+
+   '<span class="row"><span class="symbol '+color+'">'+icon(ic,29)+'</span><span class="examLabel">'+label+'</span></span>'+
+   '<span class="subjectName">'+title+'</span><span class="en" lang="en" dir="ltr">'+english+'</span>'+
+   '<span class="examDate">'+icon('calendar',16)+'<time datetime="'+date+'">'+examDate(date)+'</time>'+(caption?'':'<span class="soon">قريبًا</span>')+'</span>'+
+   (caption?'<span class="meta">'+caption+'</span>':'')+'</button>'
+ }).join('')
 }
+let scheduleStamp='';
+function scheduleHTML(){
+ const now=Date.now();
+ scheduleStamp=iraqDay(now)+'-'+exams.findIndex(e=>now<examEnd(e[5]));
+ return examCards(now)
+}
+function refreshExams(){
+ const nav=app.querySelector('.subjects');
+ if(!nav)return;
+ const now=Date.now();
+ if(scheduleStamp!==iraqDay(now)+'-'+exams.findIndex(e=>now<examEnd(e[5])))nav.innerHTML=scheduleHTML();
+}
+window.addEventListener('pageshow',refreshExams);
+window.addEventListener('focus',refreshExams);
+window.setInterval(refreshExams,30000);
 function subjects(){
  $('visits').hidden=false;
  document.body.className='landing';
@@ -143,12 +188,15 @@ function subjects(){
  $('info').onclick=()=>dialog('عن Dental Hub','<p>اختر المادة ثم نوع الأسئلة والمحاضرات. تُحفظ آخر محاولة لكل مادة على هذا المتصفح. عند الخطأ يظهر تفسير قصير للسؤال مع شرح الإجابة ومصدرها.</p><p>الموقع للمذاكرة فقط. الأسئلة والشروح ليست تعليمات علاجية.</p>'+dedication);
  app.innerHTML='<section class="hero">'+$('drawing').innerHTML+'<div class="inline eyebrow">'+icon('book')+' طب الأسنان <i></i> المرحلة الرابعة</div><h1>اختر المادة</h1></section>'+
  '<nav class="subjects" aria-label="المواد">'+
- subjectCard('surgery','sew','c4','جراحة عامة','General Surgery','جراحة الفم · وزارية وإثرائية')+
- subjectCard('pediatric','baby','c3','طب أسنان الأطفال','Pediatric Dentistry','أسئلة الامتحان الفصلي وأسئلة إثرائية')+
- subjectCard('pathology','scope','c1','أمراض الفم','Oral Pathology','وزاري · تجميعة بغداد · امتحانات أخرى · كتاب')+'</nav>';
+ scheduleHTML()+'</nav>';
  app.onclick=e=>{
   const key=e.target.closest('[data-subject]')?.dataset.subject;
-  if(!key)return;
+  const exam=exams.find(e=>e[0]===key);
+  if(!exam)return;
+  if(!exam[6]){
+   dialog(exam[3]+' · قريبًا','<p>بنك أسئلة هذه المادة قيد الإعداد. تابع قناة التليغرام حتى توصلك آخر التحديثات وموعد نزول الأسئلة.</p><a class="inline channel" href="'+channel.href+'" target="_blank" rel="noopener noreferrer">'+icon('telegram')+'متابعة قناة التليغرام</a>');
+   return
+  }
   history.pushState({subject:key},'');
   openSubject(key)
  };
@@ -172,7 +220,7 @@ function openSubject(key){
  const TOP=patho?pathologyTopics:ped?pediatricTopics:surgeryBank.topics, Q=patho?pathologyQuestions:ped?pediatricQuestions:surgeryBank.questions;
  const prefix=patho?'patho1:':ped?'pedo1:':'';
  const read=k=>readGlobal(prefix+k),save=(k,v)=>saveGlobal(prefix+k,v);
- const name=patho?'أمراض الفم':ped?'طب أسنان الأطفال':'جراحة عامة';
+ const name=patho?'أمراض الفم':ped?'طب أسنان الأطفال':'جراحة الفم';
  $('course').textContent=name;
  if(patho)$('info').onclick=()=>dialog('مصادر أسئلة أمراض الفم','<p>تشمل الأسئلة المحاضرات ١ و٢ و٦ فقط. أرقام الأسئلة مأخوذة من الملفات المرفقة. يشير «وزاري» إلى ملف التقويمي، و«بغداد» إلى التجميعة المنسوبة لجامعة بغداد. لم يُذكر اسم الجامعة بوضوح في ملفات الفصل الأول والنهائي.</p><p>أسئلة الكتاب من MCQs in Oral Pathology (With Explanatory Answers). قد يظهر السؤال في أكثر من مصدر، ويُحسب مرة واحدة عند اختيار الكل.</p><p>نُقّحت الصياغات والخيارات بما يناسب المحاضرات. تظهر التعديلات الجوهرية مع الشرح. التصحيح مبني على المحاضرات وليس مفتاحًا رسميًا. أرقام الصفحات حسب ملف PDF.</p>');
  else if(ped)$('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ الامتحان الفصلي ٢٠ سؤالًا من ورقة الدكتورة مع أرقامها الأصلية. يتغيّر ترتيب الأسئلة والخيارات مع كل محاولة. أُضيف ٧٠ سؤالًا إثرائيًا من المحاضرات التسع. اختر «الاثنان معًا» للتدرّب على عشرة أسئلة لكل محاضرة.</p><p>الحلول مبنية على محاضرات الجامعة، وورقة الأسئلة لا تتضمّن مفتاح تصحيح. يبيّن كل سؤال اسم الملف ورقم الصفحة أو الشريحة، مع ملاحظة عند الاستنتاج أو الالتباس.</p><p>للمذاكرة فقط. الأسئلة والشروح ليست تعليمات علاجية.</p>'+dedication);
