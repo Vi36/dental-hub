@@ -140,7 +140,7 @@ Object.assign(paths,{
 const exams=[
  ['surgery','sew','c4','جراحة الفم','Oral Surgery','2026-12-26','أسئلة وزارية وإثرائية'],
  ['pediatric','baby','c3','طب أسنان الأطفال','Pediatric Dentistry','2026-12-28','أسئلة الامتحان الفصلي وأسئلة إثرائية'],
- ['pathology','scope','c1','أمراض الفم','Oral Pathology','2026-12-30','وزاري · تجميعة بغداد · امتحانات أخرى · كتاب'],
+ ['pathology','scope','c1','أمراض الفم','Oral Pathology','2026-12-30','فصلي · إثرائي · وزاري · بغداد ومصادر أخرى'],
  ['operative','tooth','c0','معالجة الأسنان','Operative Dentistry','2027-01-02'],
  ['prostho','implant','c2','التعويضات السنية','Prosthodontics','2027-01-05'],
  ['perio','gums','c3','أمراض اللثة','Periodontology','2027-01-09'],
@@ -222,7 +222,7 @@ function openSubject(key){
  const read=k=>readGlobal(prefix+k),save=(k,v)=>saveGlobal(prefix+k,v);
  const name=patho?'أمراض الفم':ped?'طب أسنان الأطفال':'جراحة الفم';
  $('course').textContent=name;
- if(patho)$('info').onclick=()=>dialog('مصادر أسئلة أمراض الفم','<p>تشمل الأسئلة المحاضرات ١ و٢ و٦ فقط. أرقام الأسئلة مأخوذة من الملفات المرفقة. يشير «وزاري» إلى ملف التقويمي، و«بغداد» إلى التجميعة المنسوبة لجامعة بغداد. لم يُذكر اسم الجامعة بوضوح في ملفات الفصل الأول والنهائي.</p><p>أسئلة الكتاب من MCQs in Oral Pathology (With Explanatory Answers). قد يظهر السؤال في أكثر من مصدر، ويُحسب مرة واحدة عند اختيار الكل.</p><p>نُقّحت الصياغات والخيارات بما يناسب المحاضرات. تظهر التعديلات الجوهرية مع الشرح. التصحيح مبني على المحاضرات وليس مفتاحًا رسميًا. أرقام الصفحات حسب ملف PDF.</p>');
+ if(patho)$('info').onclick=()=>dialog('مصادر أسئلة أمراض الفم','<p>تشمل الأسئلة المحاضرات ١ و٢ و٦ فقط. الفصلي يضمّ عشرة أسئلة من ورقة الامتحان، ستة عن الخزعة وأربعة عن التئام الجروح. الأسئلة الإثرائية تمارين جديدة بنمط الفصلي، خمسة لكل محاضرة.</p><p>تظهر ملاحظات التصحيح واستكمال النصوص المقطوعة مع الإجابات. يشير «وزاري» إلى ملف التقويمي، و«بغداد» إلى التجميعة المنسوبة لجامعة بغداد. لم يُذكر اسم الجامعة بوضوح في ملفات الفصل الأول والنهائي.</p><p>أسئلة الكتاب من MCQs in Oral Pathology (With Explanatory Answers). قد يظهر السؤال في أكثر من مصدر، ويُحسب مرة واحدة عند اختيار الكل.</p><p>نُقّحت الصياغات والخيارات بما يناسب المحاضرات. التصحيح مبني على المحاضرات وليس مفتاحًا رسميًا. أرقام الصفحات حسب ملف PDF.</p>');
  else if(ped)$('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ الامتحان الفصلي ٢٠ سؤالًا من ورقة الدكتورة مع أرقامها الأصلية. يتغيّر ترتيب الأسئلة والخيارات مع كل محاولة. أُضيف ٧٠ سؤالًا إثرائيًا من المحاضرات التسع. اختر «الاثنان معًا» للتدرّب على عشرة أسئلة لكل محاضرة.</p><p>الحلول مبنية على محاضرات الجامعة، وورقة الأسئلة لا تتضمّن مفتاح تصحيح. يبيّن كل سؤال اسم الملف ورقم الصفحة أو الشريحة، مع ملاحظة عند الاستنتاج أو الالتباس.</p><p>للمذاكرة فقط. الأسئلة والشروح ليست تعليمات علاجية.</p>'+dedication);
  else $('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ بنك جراحة الفم للمرحلة الرابعة ٣٠٢ سؤال وزاري و٨٠ سؤالاً إثرائياً. الأسئلة الإثرائية تمارين جديدة مبنيّة على محاضرات نصف السنة الـ١١ وتحاكي نمط الوزاري. تظهر بوسم «إثرائي» لتمييزها عن الأسئلة الوزارية الأصلية.</p><p>تظهر السنوات والأدوار مع الأسئلة الوزارية عند توفّرها، ويتغيّر ترتيب الأسئلة والخيارات في كل محاولة جديدة. عند الإشارة إلى أكثر من خيار، تتبع الحروف الترتيب الظاهر أمامك. قُسّمت الأبواب المشتركة حسب الموضوع.</p><p>التصحيح والشرح مبنيان على ١١ ملفاً من محاضرات الجامعة. يظهر اسم الملف ورقم صفحة PDF بعد الإجابة. بعض الإجابات مستنتجة من الجدول أو من مقارنة الخيارات، وتظهر ملاحظات الصياغة والاختلاف باللون الكهرماني.</p><p>تستند الإجابات إلى محاضرات الجامعة. إذا لم يتوفّر جواب موثّق، يُحفظ اختيارك للمراجعة دون اعتباره خطأ.</p><p>للمذاكرة فقط. لا تستخدم خيارات الامتحان أو الشرح كتعليمات علاجية.</p>'+dedication);
 const graded=q=>Number.isInteger(q.k);
@@ -230,7 +230,7 @@ const topics=TOP.map((t,i)=>{let qs=Q.filter(q=>q.t===i);return {ar:t[0],en:t[1]
 const allTopics=patho||ped?TOP.map((_,i)=>i):[0,22,23,...TOP.map((_,i)=>i).slice(1,22)];
 const midTopics=patho||ped?allTopics:[0,22,23,1,2,3,4,6,7,8,10];
 let mid=true,run=read('run'),picked=new Set(),filter='',view='home',visible=[],stored=true;
-const modes=patho?[['M','وزاري'],['B','تجميعة بغداد'],['S','امتحانات أخرى'],['K','أسئلة الكتاب'],['mixed','كل المصادر']]:ped?[['official','أسئلة الامتحان الفصلي'],['practice','أسئلة إثرائية'],['mixed','الاثنان معًا']]:[['official','وزارية فقط'],['practice','إثرائية فقط'],['mixed','وزارية وإثرائية']];
+const modes=patho?[['T','الامتحان الفصلي'],['E','إثرائي بنمط الفصلي'],['M','وزاري'],['B','تجميعة بغداد'],['S','امتحانات أخرى'],['K','أسئلة الكتاب'],['mixed','كل المصادر']]:ped?[['official','أسئلة الامتحان الفصلي'],['practice','أسئلة إثرائية'],['mixed','الاثنان معًا']]:[['official','وزارية فقط'],['practice','إثرائية فقط'],['mixed','وزارية وإثرائية']];
 const savedMode=read('mode');
 let mode=modes.some(([key])=>key===savedMode)?savedMode:'mixed';
 const eligible=(q,key=mode)=>key==='mixed'||(patho?q.groups.includes(key):(key==='practice')===!!q.extra);
@@ -238,7 +238,7 @@ const selected=()=>Q.map((_,i)=>i).filter(i=>picked.has(Q[i].t)&&eligible(Q[i]))
 function modePicker(){
  return '<fieldset class="modes" id="modes"><legend>'+(patho?'مصدر الأسئلة':'نوع الأسئلة')+'</legend><div class="modeGrid'+(patho?' twoModes':'')+'">'+
  modes.map(([key,label])=>'<label><input type="radio" name="bankMode" value="'+key+'" '+(key===mode?'checked':'')+'><span><b>'+label+'</b><small id="size-'+key+'"></small></span></label>').join('')+
- '</div>'+(patho?'<p>قد يتكرر السؤال بين المصادر. يُحسب مرة واحدة في «كل المصادر».</p>':'')+'</fieldset>'
+ '</div>'+(patho?'<p>السؤال المشترك بين المصادر يُحسب مرة واحدة. يحتفظ الفصلي بصياغته وخياراته الخاصة.</p>':'')+'</fieldset>'
 }
 function home(){
  mid=true; picked.clear();
@@ -289,7 +289,7 @@ function start(ids,retry=false){
  for(const i of ids)orders[i]=shuffle(Q[i],run?.orders?.[i]);
  run={ids,orders,answers:{},at:0,done:false,retry};persist();quiz()
 }
-const dates=q=>patho?'<div class="inline tags">'+q.refs.map(x=>'<span class="chip">'+safe(x)+'</span>').join('')+'</div>':ped?'<div class="inline tags">'+(q.extra?'<span class="chip training">إثرائي</span>':'<span class="chip">الامتحان الفصلي</span><span class="chip">السؤال '+num(q.no)+' في الورقة</span>')+'</div>':q.extra?'<div class="inline tags"><span class="chip training">إثرائي · بنمط الوزاري</span></div>':'<div class="inline tags"><span class="chip">وزاري</span>'+(q.y.length?q.y.map(d=>'<span class="chip">'+d.split('-')[0]+(d.includes('-')?' · الدور '+(d.endsWith('1')?'الأول':'الثاني'):'')+'</span>').join(''):'<span class="chip">السنة غير مذكورة</span>')+'</div>';
+const dates=q=>patho?'<div class="inline tags">'+q.refs.map(x=>'<span class="chip'+(q.groups==='E'?' training':'')+'">'+safe(x)+'</span>').join('')+'</div>':ped?'<div class="inline tags">'+(q.extra?'<span class="chip training">إثرائي</span>':'<span class="chip">الامتحان الفصلي</span><span class="chip">السؤال '+num(q.no)+' في الورقة</span>')+'</div>':q.extra?'<div class="inline tags"><span class="chip training">إثرائي · بنمط الوزاري</span></div>':'<div class="inline tags"><span class="chip">وزاري</span>'+(q.y.length?q.y.map(d=>'<span class="chip">'+d.split('-')[0]+(d.includes('-')?' · الدور '+(d.endsWith('1')?'الأول':'الثاني'):'')+'</span>').join(''):'<span class="chip">السنة غير مذكورة</span>')+'</div>';
 const stem=q=>'<div lang="en" dir="ltr" class="stem">'+safe(q.q)+'</div>';
 // run.answers always stores the original option index. Only these display functions use letters.
 const original=q=>q.o.map((_,i)=>i);
