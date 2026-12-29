@@ -23,7 +23,14 @@
 <meta name="twitter:description" content="تدرّب على أسئلة جراحة الفم وطب أسنان الأطفال وأمراض الفم للمرحلة الرابعة، وراجع الإجابات مع شرحها ومصادرها من محاضرات الجامعة.">
 <meta name="twitter:image" content="https://vi36.github.io/dental-hub/dental-hub-share.jpg">
 <meta name="twitter:image:alt" content="Dental Hub – بنك أسئلة طب الأسنان">
-<link rel="stylesheet" href="style.css?v=20261226e"><style>.modes .twoModes label:last-child{grid-column:1/-1}.tags{flex-wrap:wrap}.exam .row{gap:6px;flex-wrap:wrap;margin-bottom:14px}
+<link rel="stylesheet" href="style.css?v=20261226e"><style>
+.modeGrid.sourceGrid{gap:8px;padding:0;background:none}
+.sourceGrid span{background:var(--card);border:1px solid var(--line)}
+.sourceGrid b:before,.sourceGrid input:checked+span b:before{display:inline-grid;place-items:center;vertical-align:middle;width:1.05em;height:1.05em;border-radius:4px;border:1.5px solid var(--muted);margin-inline-end:6px;line-height:1;font-family:Arial,sans-serif;content:""}
+.sourceGrid input:checked+span b:before{content:"✓";background:var(--accent);color:var(--card);border-color:var(--accent)}
+.dark .sourceGrid input:checked+span b:before{background:var(--card);color:var(--accent)}
+@media(max-width:700px){.modeGrid.sourceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tags{flex-wrap:wrap}.exam .row{gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .examLabel,.examDate{display:flex;align-items:center;gap:6px;font-size:calc(.88rem * var(--ar-size,1));font-weight:700}
 .examLabel{border-radius:12px;padding:4px 11px;color:var(--accent);background:var(--tint)}
 .finished .examLabel{color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--card));font-size:calc(1.05rem * var(--ar-size,1))}
@@ -69,4 +76,4 @@
 <path d="M-25 77Q-27 11-34-4Q-45-23-38-39Q-24-20-6-21Q5-21 9-32Q15-19 34-42C42-40 41-22 35-13Q26 5 31 76Q21 1 0-1Q-23-2-25 77Z" fill="#12564e" stroke="#b9f7db" stroke-width="1.2"/>
 <path stroke="#e1fff3" stroke-width="1.1" d="M-54-54Q-44-70-19-61L0-55M13-65Q39-82 55-57M-61-38Q-62-26-55-14M-42 14Q-41 42-32 58M45 8Q49 35 39 55M-10-11Q-25-9-29-20M9-12Q25-7 32-25M-16-67Q8-57 25-66"/>
 </g></svg></template>
-<script src="bank.js?v=20261224c"></script><script src="pediatric.js?v=20261226e"></script><script src="surgery-hints.js?v=20261226e"></script><script src="pathology.js?v=20261228d"></script><script src="app.js?v=20261228d"></script></body></html>
+<script src="bank.js?v=20261224c"></script><script src="pediatric.js?v=20261226e"></script><script src="surgery-hints.js?v=20261226e"></script><script src="pathology.js?v=20261228d"></script><script src="app.js?v=20261228e"></script></body></html>
