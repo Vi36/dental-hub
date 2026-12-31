@@ -56,6 +56,16 @@
 .branches .soft{padding:8px 12px;font-size:.88rem;min-height:42px}
 .branchTitle{grid-column:1/-1;font-size:1.04rem;color:var(--accent);margin:16px 0 4px;line-height:1.7}
 .branchTitle:first-child{margin-top:0}
+ .finished .examLabel{background:#ffe490;color:#614200;border:1px solid #efbd40;font-weight:800}
+.scopeHelp{font-size:.9em;color:var(--muted);margin:8px 0 20px}
+#guide{width:min(92vw,410px);max-height:92dvh;padding:22px;border:0;border-radius:26px;background:var(--card);color:inherit}
+#guide::backdrop{background:#071819ab;backdrop-filter:blur(5px)}
+.tracks{display:flex;gap:5px;margin-bottom:14px}.tracks i{height:5px;background:var(--line);flex:1;border-radius:6px}.tracks .lit{background:var(--accent)}
+.guideBody{text-align:center;padding:20px 0;min-height:min(380px,54vh)}
+.guideArt{width:128px;height:128px;border-radius:50%;margin:8px auto 24px;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));border:6px double var(--card);outline:2px solid var(--accent)}
+.guideBody h2{margin:10px 0}.guideBody p{line-height:1.9;margin:0}
+#guide .primary{width:auto;padding-inline:30px}
+@media(max-height:640px){.guideArt{display:none}.guideBody{min-height:auto}}
 </style></head>
 <body><header><div class="wrap row">
 <button class="brand" id="subjects" aria-label="العودة إلى قائمة المواد"><span id="mark"></span><span dir="ltr">Dental Hub<small id="course" dir="rtl">طب الأسنان</small></span></button>
@@ -64,7 +74,7 @@
 </div></header>
 <main id="app" class="wrap"></main>
 <footer class="wrap"><span>Dental Hub · المرحلة الرابعة</span><a href="https://t.me/+oujHqgkqf1s0NzUy" target="_blank" rel="noopener noreferrer">تابع أخبار الموقع على القناة</a><div class="credit" dir="ltr">Developed by <b dir="rtl">سـجاد علي غالب</b></div></footer>
-<dialog id="dialog"><div id="message"></div><div id="actions" class="row"></div></dialog>
+<dialog id="guide" aria-labelledby="guideTitle"></dialog><dialog id="dialog"><div id="message"></div><div id="actions" class="row"></div></dialog>
 <template id="drawing">
 <svg class="drawing" aria-hidden="true" viewBox="0 0 430 230" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -82,4 +92,4 @@
 <path d="M-25 77Q-27 11-34-4Q-45-23-38-39Q-24-20-6-21Q5-21 9-32Q15-19 34-42C42-40 41-22 35-13Q26 5 31 76Q21 1 0-1Q-23-2-25 77Z" fill="#12564e" stroke="#b9f7db" stroke-width="1.2"/>
 <path stroke="#e1fff3" stroke-width="1.1" d="M-54-54Q-44-70-19-61L0-55M13-65Q39-82 55-57M-61-38Q-62-26-55-14M-42 14Q-41 42-32 58M45 8Q49 35 39 55M-10-11Q-25-9-29-20M9-12Q25-7 32-25M-16-67Q8-57 25-66"/>
 </g></svg></template>
-<script src="bank.js?v=20261224c"></script><script src="pediatric.js?v=20261226e"></script><script src="surgery-hints.js?v=20261226e"></script><script src="pathology.js?v=20261229a"></script><script src="operative.js?v=20261231a"></script><script src="app.js?v=20261231a"></script></body></html>
+<script src="bank.js?v=20261224c"></script><script src="pediatric.js?v=20261226e"></script><script src="surgery-hints.js?v=20261226e"></script><script src="pathology.js?v=20261229a"></script><script src="operative.js?v=20261231a"></script><script src="app.js?v=20261231b"></script></body></html>

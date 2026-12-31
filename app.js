@@ -186,10 +186,11 @@ function subjects(){
  document.body.className='landing';
  $('course').textContent='طب الأسنان';
  $('info').onclick=()=>dialog('عن Dental Hub','<p>اختر المادة ثم نوع الأسئلة والمحاضرات. تُحفظ آخر محاولة لكل مادة على هذا المتصفح. عند الخطأ يظهر تفسير قصير للسؤال مع شرح الإجابة ومصدرها.</p><p>الموقع للمذاكرة فقط. الأسئلة والشروح ليست تعليمات علاجية.</p>'+dedication);
- app.innerHTML='<section class="hero">'+$('drawing').innerHTML+'<div class="inline eyebrow">'+icon('book')+' طب الأسنان <i></i> المرحلة الرابعة</div><h1>اختر المادة</h1></section>'+
+ app.innerHTML='<section class="hero">'+$('drawing').innerHTML+'<div class="inline eyebrow">'+icon('book')+' طب الأسنان <i></i> المرحلة الرابعة</div><h1>اختر المادة</h1><button data-guide class="inline link">'+icon('book',19)+' دليل الموقع</button></section>'+
  '<nav class="subjects" aria-label="المواد">'+
  scheduleHTML()+'</nav>';
  app.onclick=e=>{
+  if(e.target.closest('[data-guide]')){showGuide();return}
   const key=e.target.closest('[data-subject]')?.dataset.subject;
   const exam=exams.find(e=>e[0]===key);
   if(!exam)return;
@@ -222,14 +223,14 @@ function openSubject(key){
  const read=k=>readGlobal(prefix+k),save=(k,v)=>saveGlobal(prefix+k,v);
  const name=op?'معالجة الأسنان · Operative & Endo':patho?'أمراض الفم':ped?'طب أسنان الأطفال':'جراحة الفم';
  $('course').textContent=name;
- if(op)$('info').onclick=()=>dialog('مصادر أسئلة معالجة الأسنان','<p>أسئلة دكتورة المنهج تشمل الأسئلة الـ١٠٢ بملف «معالجة مرحلة رابعة». المواضيع الإضافية بالورقة معروضة بقسم مستقل حتى تقدر تراجع المحاضرات الـ١١ وحدها.</p><p>الوزاري يشمل الأسئلة المطابقة لمواضيع ٨ محاضرات معالجة و٣ إندو من تجميعة علي منصور وملفّي مملكة طب الأسنان. جمعنا النسخ المتطابقة وأبقينا الأسئلة اللي تتغيّر بيها الخيارات. السنة والدور يظهران عند توفرهما.</p><p>بعد الإجابة تشوف التفسير ومصدر السؤال برقم صفحة الـPDF. عند الخطأ يظهر أيضاً شنو المطلوب بالسؤال. نُقّحت أخطاء الطباعة وتظهر ملاحظة عند اختلاف المفتاح أو نقص النص. الحلول للدراسة وليست مفتاحاً رسمياً أو تعليمات علاجية.</p>');
+ if(op)$('info').onclick=()=>dialog('مصادر أسئلة معالجة الأسنان','<p>أسئلة دكتورة المنهج تشمل الأسئلة الـ١٠٢ بملف «معالجة مرحلة رابعة». مواضيع الفصل الثاني بالورقة معروضة بقسم مستقل حتى تقدر تراجع المحاضرات الـ١١ وحدها.</p><p>الوزاري يشمل الأسئلة المطابقة لمواضيع ٨ محاضرات معالجة و٣ إندو من تجميعة علي منصور وملفّي مملكة طب الأسنان. جمعنا النسخ المتطابقة وأبقينا الأسئلة اللي تتغيّر بيها الخيارات. السنة والدور يظهران عند توفرهما.</p><p>بعد الإجابة تشوف التفسير ومصدر السؤال برقم صفحة الـPDF. عند الخطأ يظهر أيضاً شنو المطلوب بالسؤال. نُقّحت أخطاء الطباعة وتظهر ملاحظة عند اختلاف المفتاح أو نقص النص. الحلول للدراسة وليست مفتاحاً رسمياً أو تعليمات علاجية.</p>');
  else if(patho)$('info').onclick=()=>dialog('مصادر أسئلة أمراض الفم','<p>تشمل الأسئلة المحاضرات ١ و٢ و٦ فقط. الفصلي يضمّ عشرة أسئلة من ورقة الامتحان، ستة عن الخزعة وأربعة عن التئام الجروح. الأسئلة الإثرائية تمارين جديدة بنمط الفصلي، خمسة لكل محاضرة.</p><p>تظهر ملاحظات التصحيح واستكمال النصوص المقطوعة مع الإجابات. يشير «وزاري» إلى ملف التقويمي، و«بغداد» إلى التجميعة المنسوبة لجامعة بغداد. لم يُذكر اسم الجامعة بوضوح في ملفات الفصل الأول والنهائي.</p><p>أسئلة الكتاب من MCQs in Oral Pathology (With Explanatory Answers). قد يظهر السؤال في أكثر من مصدر، ويُحسب مرة واحدة عند الجمع بين المصادر.</p><p>نُقّحت الصياغات والخيارات بما يناسب المحاضرات. التصحيح مبني على المحاضرات وليس مفتاحًا رسميًا. أرقام الصفحات حسب ملف PDF.</p>');
  else if(ped)$('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ الامتحان الفصلي ٢٠ سؤالًا من ورقة الدكتورة مع أرقامها الأصلية. يتغيّر ترتيب الأسئلة والخيارات مع كل محاولة. أُضيف ٧٠ سؤالًا إثرائيًا من المحاضرات التسع. اختر «الاثنان معًا» للتدرّب على عشرة أسئلة لكل محاضرة.</p><p>الحلول مبنية على محاضرات الجامعة، وورقة الأسئلة لا تتضمّن مفتاح تصحيح. يبيّن كل سؤال اسم الملف ورقم الصفحة أو الشريحة، مع ملاحظة عند الاستنتاج أو الالتباس.</p><p>للمذاكرة فقط. الأسئلة والشروح ليست تعليمات علاجية.</p>'+dedication);
  else $('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ بنك جراحة الفم للمرحلة الرابعة ٣٠٢ سؤال وزاري و٨٠ سؤالاً إثرائياً. الأسئلة الإثرائية تمارين جديدة مبنيّة على محاضرات نصف السنة الـ١١ وتحاكي نمط الوزاري. تظهر بوسم «إثرائي» لتمييزها عن الأسئلة الوزارية الأصلية.</p><p>تظهر السنوات والأدوار مع الأسئلة الوزارية عند توفّرها، ويتغيّر ترتيب الأسئلة والخيارات في كل محاولة جديدة. عند الإشارة إلى أكثر من خيار، تتبع الحروف الترتيب الظاهر أمامك. قُسّمت الأبواب المشتركة حسب الموضوع.</p><p>التصحيح والشرح مبنيان على ١١ ملفاً من محاضرات الجامعة. يظهر اسم الملف ورقم صفحة PDF بعد الإجابة. بعض الإجابات مستنتجة من الجدول أو من مقارنة الخيارات، وتظهر ملاحظات الصياغة والاختلاف باللون الكهرماني.</p><p>تستند الإجابات إلى محاضرات الجامعة. إذا لم يتوفّر جواب موثّق، يُحفظ اختيارك للمراجعة دون اعتباره خطأ.</p><p>للمذاكرة فقط. لا تستخدم خيارات الامتحان أو الشرح كتعليمات علاجية.</p>'+dedication);
 const graded=q=>Number.isInteger(q.k);
 const topics=TOP.map((t,i)=>{let qs=Q.filter(q=>q.t===i);return {ar:t[0],en:t[1],ic:t[2],keywords:t.join(' '),n:qs.length,g:qs.filter(graded).length}});
 const allTopics=patho||ped?TOP.map((_,i)=>i):[0,22,23,...TOP.map((_,i)=>i).slice(1,22)];
-const midTopics=patho||ped?allTopics:[0,22,23,1,2,3,4,6,7,8,10];
+const midTopics=op?allTopics.slice(0,11):patho||ped?allTopics:[0,22,23,1,2,3,4,6,7,8,10];
 let mid=true,run=read('run'),picked=new Set(),filter='',view='home',visible=[],stored=true;
 const modes=op?[['D','أسئلة دكتورة المنهج'],['M','وزاري']]:patho?[['T','الامتحان الفصلي'],['E','إثرائي بنمط الفصلي'],['M','وزاري'],['B','تجميعة بغداد'],['S','امتحانات أخرى'],['K','أسئلة الكتاب']]:ped?[['official','أسئلة الامتحان الفصلي'],['practice','أسئلة إثرائية'],['mixed','الاثنان معًا']]:[['official','وزارية فقط'],['practice','إثرائية فقط'],['mixed','وزارية وإثرائية']];
 const savedMode=read('mode');
@@ -253,7 +254,7 @@ function home(){
  app.innerHTML=btn('المواد','subjects','link back')+
  '<section class="hero">'+$('drawing').innerHTML+'<div class="inline eyebrow">'+icon('book')+' المرحلة الرابعة <i></i> '+(patho||ped?name:'جراحة الفم')+'</div><h1>'+(patho?'اختر الأسئلة والمحاضرات':'اختر المحاضرات')+'</h1></section>'+
  (run?'<div class="panel row resume"><strong>'+(run.done?'آخر نتيجة':('امتحان محفوظ · '+num(Object.keys(run.answers).length)+' من '+num(run.ids.length)))+'</strong>'+btn(run.done?'عرض النتيجة':'استكمال الامتحان','resume')+'</div>':'')+
- '<div class="layout"><section class="catalog">'+(patho||ped?'':'<label class="toggle mid"><span class="inline">'+icon('book',21)+'محاضرات نصف السنة فقط <span class="badge">١١</span></span><input type="checkbox" role="switch" id="mid" checked></label>')+modePicker()+(op?'<div id="branches" class="branches"></div>':'')+'<div class="bar row"><label class="search inline">'+icon('search')+'<input type="search" placeholder="ابحث عن محاضرة..." aria-label="ابحث عن محاضرة" id="find"></label><button id="all" class="inline link" data-do="all"></button></div><div class="list" id="list"></div></section>'+
+ '<div class="layout"><section class="catalog">'+((patho&&!op)||ped?'':'<label class="toggle mid"><span class="inline">'+icon('book',21)+'محاضرات نصف السنة فقط <span class="badge">١١</span></span><input type="checkbox" role="switch" id="mid" checked></label>')+(op?'<p class="scopeHelp">أطفئ خيار نصف السنة حتى تظهر أسئلة الفصل الثاني من ورقة الدكتورة.</p>':'')+modePicker()+(op?'<div id="branches" class="branches"></div>':'')+'<div class="bar row"><label class="search inline">'+icon('search')+'<input type="search" placeholder="ابحث عن محاضرة..." aria-label="ابحث عن محاضرة" id="find"></label><button id="all" class="inline link" data-do="all"></button></div><div class="list" id="list"></div></section>'+
  '<aside><div class="panel sum"><h2 class="inline">'+icon('clip',24)+'ملخص الامتحان</h2><div class="stats"><div><b id="tn"></b><span>المحاضرات</span></div><div><b id="qn"></b><span>الأسئلة</span></div></div><div class="muted" id="count" aria-live="polite"></div><button class="primary" data-do="start" id="start">ابدأ الامتحان</button></div><div class="note inline">'+icon('info',18)+'<span>يتغيّر ترتيب الأسئلة والخيارات عند بدء محاولة جديدة.</span></div></aside></div>';
 
  $('modes').onchange=e=>{
@@ -264,7 +265,7 @@ function home(){
   }else{mode=e.target.value;save('mode',mode)}
   catalog()
  };
- if(!patho&&!ped)$('mid').onchange=e=>{mid=e.target.checked;if(mid)picked=new Set([...picked].filter(i=>midTopics.includes(i)));catalog()};
+ if(op||(!patho&&!ped))$('mid').onchange=e=>{mid=e.target.checked;if(mid)picked=new Set([...picked].filter(i=>midTopics.includes(i)));catalog()};
  $('find').oninput=e=>{filter=e.target.value;catalog()};
  catalog();moveTop()
 }
@@ -278,19 +279,19 @@ function catalog(){
  for(const q of pool)if(eligible(q))sizes[q.t]++;
  if(patho){
   const total=sizes.reduce((a,b)=>a+b,0);
-  $('sourceCount').textContent=sources.size?('المتاح من اختيارك · '+qty(total)+' دون تكرار'):'اختر أنواع الأسئلة أولاً، ثم حدّد المحاضرات.';
+  $('sourceCount').textContent=sources.size?('المتاح من اختيارك '+qty(total)+' دون تكرار'):'اختر أنواع الأسئلة أولاً، ثم حدّد المحاضرات.';
   $('find').disabled=!sources.size;
  }
  picked=new Set([...picked].filter(i=>sizes[i]));
  visible=scope.filter(i=>sizes[i]&&norm(topics[i].keywords).includes(norm(filter)));
  if(op){
-  $('branches').innerHTML=['Operative','Endo','إضافات الدكتورة'].map((label,g)=>{
+  $('branches').innerHTML=['Operative','Endo','الفصل الثاني'].map((label,g)=>{
    const ids=visible.filter(i=>branch(i)===g);
-   return ids.length?btn((ids.every(i=>picked.has(i))?'إلغاء ':'تحديد ')+'<bdi>'+label+'</bdi> · '+num(ids.reduce((a,i)=>a+sizes[i],0)),'branch'+g,'soft'):''
+   return ids.length?btn((ids.every(i=>picked.has(i))?'إلغاء ':'تحديد ')+'<bdi>'+label+'</bdi> ('+num(ids.reduce((a,i)=>a+sizes[i],0))+')','branch'+g,'soft'):''
   }).join('')
  }
  $('list').innerHTML=visible.map((i,pos)=>{const t=topics[i];
- const heading=op&&(pos===0||branch(visible[pos-1])!==branch(i))?'<h2 class="branchTitle">'+['معالجة الأسنان · Operative','علاج الجذور · Endo','مواضيع إضافية من ورقة الدكتورة'][branch(i)]+'</h2>':'';
+ const heading=op&&(pos===0||branch(visible[pos-1])!==branch(i))?'<h2 class="branchTitle">'+['معالجة الأسنان · Operative','علاج الجذور · Endo','الفصل الثاني من ورقة الدكتورة'][branch(i)]+'</h2>':'';
  return heading+'<label class="lecture"><input type="checkbox" value="'+i+'" '+(picked.has(i)?'checked':'')+'><span class="symbol c'+[0,1,2,3,4,1,3,0,4,2,2][i%11]+'">'+icon(t.ic,25)+'</span><span><strong>'+t.ar+'</strong><span class="en" dir="ltr" lang="en">'+t.en+'</span><span class="meta">'+qty(sizes[i])+'</span></span><span class="check">'+icon('check',18)+'</span></label>'}).join('')||(patho&&!sources.size?'':'<p class="panel empty">لا توجد محاضرات مطابقة. جرّب كلمة أخرى أو غيّر خيارات التصفية.</p>');
  $('list').onchange=e=>{let i=+e.target.value;if(e.target.checked)picked.add(i);else picked.delete(i);counts()};counts()
 }
@@ -503,3 +504,29 @@ function installCounter(){
  refresh();setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);window.addEventListener('online',refresh)
 }
 installCounter()
+
+function showGuide(){
+ const modal=$('guide');
+ const pages=[
+ ['tooth','أهلاً بيك بـ Dental Hub','هنا تراجع أسئلة طب الأسنان للمرحلة الرابعة وتختبر نفسك محاضرة بمحاضرة. اضغط التالي أو اسحب للتنقّل.'],
+ ['palette','اختار ألوانك وخطّك','اضغط أيقونة لوحة الألوان بأعلى الصفحة. جرّب الفاتح أو الوردي أو الداكن أو الأسود، وعدّل حجم الخط العربي والإنكليزي كل واحد وحده.'],
+ ['calendar','اختار مادتك','دور على «الامتحان القادم» واضغط بطاقة المادة. المواد المعلّمة بـ«تم» تبقى مفتوحة للمراجعة، و«قريبًا» تعني البنك بعده قيد الإعداد.'],
+ ['book','رتّب امتحانك','حدّد مصدر الأسئلة والمحاضرات واضغط «ابدأ الامتحان». بالمعالجة فلتر نصف السنة يشتغل تلقائياً. طفيه واختار أسئلة دكتورة المنهج حتى تشوف الفصل الثاني.'],
+ ['check','تعلّم من أخطائك','بعد ما تجاوب تشوف شرح الإجابة. إذا غلطت يطلع لك تفسير شنو يريد السؤال. من النتيجة تقدر تعيد الأخطاء، ومن صفحة المواد تفتح الدليل مرة ثانية.']
+ ];
+ let i=0,x=0,y=0;
+ function draw(){
+ const [ic,title,desc]=pages[i];
+ modal.innerHTML='<div class="tracks">'+pages.map((_,j)=>'<i class="'+(j<=i?'lit':'')+'"></i>').join('')+'</div><div class="row"><b>Dental Hub</b>'+btn('تخطّي','skip','link')+'</div><div class="guideBody" aria-live="polite"><div class="guideArt">'+icon(ic,68)+'</div><small>'+num(i+1)+' من '+num(pages.length)+'</small><h2 id="guideTitle">'+title+'</h2><p>'+desc+'</p></div><div class="row">'+(i?btn('السابق','prev'):'<span></span>')+btn(i===pages.length-1?'اختار مادتي':'التالي','next','primary')+'</div>';
+ modal.scrollTop=0;
+ if(modal.open)modal.querySelector('[data-do="next"]').focus({preventScroll:true})
+ }
+ function step(n){if(n>=pages.length){modal.close();return}i=Math.max(0,n);draw()}
+ modal.onclick=e=>{const a=e.target.closest('button')?.dataset.do;if(a==='skip')modal.close();else if(a)step(i+(a==='next'?1:-1))};
+ modal.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(i+(e.key==='ArrowLeft'?1:-1))}};
+ modal.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
+ modal.ontouchend=e=>{const t=e.changedTouches[0],dx=t.clientX-x;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(t.clientY-y))step(i+(dx>0?1:-1))};
+ modal.onclose=()=>saveGlobal('guide1',true);
+ draw();modal.showModal()
+}
+if(!readGlobal('guide1')&&typeof $('guide').showModal==='function')showGuide();
