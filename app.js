@@ -223,7 +223,7 @@ function openSubject(key){
  const read=k=>readGlobal(prefix+k),save=(k,v)=>saveGlobal(prefix+k,v);
  const name=op?'معالجة الأسنان · Operative & Endo':patho?'أمراض الفم':ped?'طب أسنان الأطفال':'جراحة الفم';
  $('course').textContent=name;
- if(op)$('info').onclick=()=>dialog('مصادر أسئلة معالجة الأسنان','<p>أسئلة دكتورة المنهج تشمل الأسئلة الـ١٠٢ بملف «معالجة مرحلة رابعة». مواضيع الفصل الثاني بالورقة معروضة بقسم مستقل حتى تقدر تراجع المحاضرات الـ١١ وحدها.</p><p>الوزاري يشمل الأسئلة المطابقة لمواضيع ٨ محاضرات معالجة و٣ إندو من تجميعة علي منصور وملفّي مملكة طب الأسنان. جمعنا النسخ المتطابقة وأبقينا الأسئلة اللي تتغيّر بيها الخيارات. السنة والدور يظهران عند توفرهما.</p><p>بعد الإجابة تشوف التفسير ومصدر السؤال برقم صفحة الـPDF. عند الخطأ يظهر أيضاً شنو المطلوب بالسؤال. نُقّحت أخطاء الطباعة وتظهر ملاحظة عند اختلاف المفتاح أو نقص النص. الحلول للدراسة وليست مفتاحاً رسمياً أو تعليمات علاجية.</p>');
+ if(op)$('info').onclick=()=>dialog('التصحيح ومراجع الإجابات','<p>يشمل نصف السنة ٨ محاضرات معالجة و٣ محاضرات إندو. بعد اختيار الإجابة يظهر الشرح واسم محاضرة الجامعة ورقم الصفحة بحسب عدّاد ملف PDF، ويُحسب الغلاف صفحة أولى.</p><p>نرجع إلى نص المحاضرة عند اختلاف الإجابات. بعض الإجابات مستنتجة بمقارنة الخيارات مع النص.</p><p>أطفئ «الأسئلة الموثّقة فقط» لتضمين الأسئلة التي لم تحسمها المحاضرات المتاحة. يُحفظ اختيارك للمراجعة دون احتسابه في الدرجة. أطفئ «محاضرات نصف السنة فقط» لإظهار الفصل الثاني.</p>');
  else if(patho)$('info').onclick=()=>dialog('مصادر أسئلة أمراض الفم','<p>تشمل الأسئلة المحاضرات ١ و٢ و٦ فقط. الفصلي يضمّ عشرة أسئلة من ورقة الامتحان، ستة عن الخزعة وأربعة عن التئام الجروح. الأسئلة الإثرائية تمارين جديدة بنمط الفصلي، خمسة لكل محاضرة.</p><p>تظهر ملاحظات التصحيح واستكمال النصوص المقطوعة مع الإجابات. يشير «وزاري» إلى ملف التقويمي، و«بغداد» إلى التجميعة المنسوبة لجامعة بغداد. لم يُذكر اسم الجامعة بوضوح في ملفات الفصل الأول والنهائي.</p><p>أسئلة الكتاب من MCQs in Oral Pathology (With Explanatory Answers). قد يظهر السؤال في أكثر من مصدر، ويُحسب مرة واحدة عند الجمع بين المصادر.</p><p>نُقّحت الصياغات والخيارات بما يناسب المحاضرات. التصحيح مبني على المحاضرات وليس مفتاحًا رسميًا. أرقام الصفحات حسب ملف PDF.</p>');
  else if(ped)$('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ الامتحان الفصلي ٢٠ سؤالًا من ورقة الدكتورة مع أرقامها الأصلية. يتغيّر ترتيب الأسئلة والخيارات مع كل محاولة. أُضيف ٧٠ سؤالًا إثرائيًا من المحاضرات التسع. اختر «الاثنان معًا» للتدرّب على عشرة أسئلة لكل محاضرة.</p><p>الحلول مبنية على محاضرات الجامعة، وورقة الأسئلة لا تتضمّن مفتاح تصحيح. يبيّن كل سؤال اسم الملف ورقم الصفحة أو الشريحة، مع ملاحظة عند الاستنتاج أو الالتباس.</p><p>للمذاكرة فقط. الأسئلة والشروح ليست تعليمات علاجية.</p>'+dedication);
  else $('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ بنك جراحة الفم للمرحلة الرابعة ٣٠٢ سؤال وزاري و٨٠ سؤالاً إثرائياً. الأسئلة الإثرائية تمارين جديدة مبنيّة على محاضرات نصف السنة الـ١١ وتحاكي نمط الوزاري. تظهر بوسم «إثرائي» لتمييزها عن الأسئلة الوزارية الأصلية.</p><p>تظهر السنوات والأدوار مع الأسئلة الوزارية عند توفّرها، ويتغيّر ترتيب الأسئلة والخيارات في كل محاولة جديدة. عند الإشارة إلى أكثر من خيار، تتبع الحروف الترتيب الظاهر أمامك. قُسّمت الأبواب المشتركة حسب الموضوع.</p><p>التصحيح والشرح مبنيان على ١١ ملفاً من محاضرات الجامعة. يظهر اسم الملف ورقم صفحة PDF بعد الإجابة. بعض الإجابات مستنتجة من الجدول أو من مقارنة الخيارات، وتظهر ملاحظات الصياغة والاختلاف باللون الكهرماني.</p><p>تستند الإجابات إلى محاضرات الجامعة. إذا لم يتوفّر جواب موثّق، يُحفظ اختيارك للمراجعة دون اعتباره خطأ.</p><p>للمذاكرة فقط. لا تستخدم خيارات الامتحان أو الشرح كتعليمات علاجية.</p>'+dedication);
@@ -237,7 +237,10 @@ const savedMode=read('mode');
 let mode=modes.some(([key])=>key===savedMode)?savedMode:'mixed';
 const savedSources=patho?read('sources'):null;
 const sources=new Set(modes.map(([key])=>key).filter(key=>Array.isArray(savedSources)&&savedSources.includes(key)));
+if(op&&!sources.size)modes.forEach(([k])=>sources.add(k));
+let verifiedOnly=op;
 function eligible(q,key){
+ if(op&&verifiedOnly&&!graded(q))return false;
  if(patho)return key?q.groups.includes(key):[...sources].some(src=>q.groups.includes(src));
  const chosen=key||mode;
  return chosen==='mixed'||(chosen==='practice')===!!q.extra
@@ -249,12 +252,12 @@ function modePicker(){
  '</div>'+(patho?'<p><span id="sourceCount" aria-live="polite"></span></p>':'')+'</fieldset>'
 }
 function home(){
- mid=true; picked.clear();
+ mid=true; verifiedOnly=op; picked.clear();
  view='home';document.body.className='choosing';filter='';
  app.innerHTML=btn('المواد','subjects','link back')+
  '<section class="hero">'+$('drawing').innerHTML+'<div class="inline eyebrow">'+icon('book')+' المرحلة الرابعة <i></i> '+(patho||ped?name:'جراحة الفم')+'</div><h1>'+(patho?'اختر الأسئلة والمحاضرات':'اختر المحاضرات')+'</h1></section>'+
  (run?'<div class="panel row resume"><strong>'+(run.done?'آخر نتيجة':('امتحان محفوظ · '+num(Object.keys(run.answers).length)+' من '+num(run.ids.length)))+'</strong>'+btn(run.done?'عرض النتيجة':'استكمال الامتحان','resume')+'</div>':'')+
- '<div class="layout"><section class="catalog">'+((patho&&!op)||ped?'':'<label class="toggle mid"><span class="inline">'+icon('book',21)+'محاضرات نصف السنة فقط <span class="badge">١١</span></span><input type="checkbox" role="switch" id="mid" checked></label>')+(op?'<p class="scopeHelp">أطفئ خيار نصف السنة حتى تظهر أسئلة الفصل الثاني من ورقة الدكتورة.</p>':'')+modePicker()+(op?'<div id="branches" class="branches"></div>':'')+'<div class="bar row"><label class="search inline">'+icon('search')+'<input type="search" placeholder="ابحث عن محاضرة..." aria-label="ابحث عن محاضرة" id="find"></label><button id="all" class="inline link" data-do="all"></button></div><div class="list" id="list"></div></section>'+
+ '<div class="layout"><section class="catalog">'+((patho&&!op)||ped?'':'<label class="toggle mid"><span class="inline">'+icon('book',21)+'محاضرات نصف السنة فقط <span class="badge">١١</span></span><input type="checkbox" role="switch" id="mid" checked></label>')+(op?'<label class="toggle mid"><span class="inline">'+icon('check',21)+'الأسئلة الموثّقة فقط</span><input type="checkbox" role="switch" id="verifiedOnly" checked></label><p class="scopeHelp" id="opHelp"></p>':'')+modePicker()+(op?'<div id="branches" class="branches"></div>':'')+'<div class="bar row"><label class="search inline">'+icon('search')+'<input type="search" placeholder="ابحث عن محاضرة..." aria-label="ابحث عن محاضرة" id="find"></label><button id="all" class="inline link" data-do="all"></button></div><div class="list" id="list"></div></section>'+
  '<aside><div class="panel sum"><h2 class="inline">'+icon('clip',24)+'ملخص الامتحان</h2><div class="stats"><div><b id="tn"></b><span>المحاضرات</span></div><div><b id="qn"></b><span>الأسئلة</span></div></div><div class="muted" id="count" aria-live="polite"></div><button class="primary" data-do="start" id="start">ابدأ الامتحان</button></div><div class="note inline">'+icon('info',18)+'<span>يتغيّر ترتيب الأسئلة والخيارات عند بدء محاولة جديدة.</span></div></aside></div>';
 
  $('modes').onchange=e=>{
@@ -265,7 +268,8 @@ function home(){
   }else{mode=e.target.value;save('mode',mode)}
   catalog()
  };
- if(op||(!patho&&!ped))$('mid').onchange=e=>{mid=e.target.checked;if(mid)picked=new Set([...picked].filter(i=>midTopics.includes(i)));catalog()};
+ if(op)$('verifiedOnly').onchange=e=>{verifiedOnly=e.target.checked;catalog()};
+ if(op||(!patho&&!ped))$('mid').onchange=e=>{mid=e.target.checked;if(op){verifiedOnly=mid;$('verifiedOnly').checked=verifiedOnly}if(mid)picked=new Set([...picked].filter(i=>midTopics.includes(i)));catalog()};
  $('find').oninput=e=>{filter=e.target.value;catalog()};
  catalog();moveTop()
 }
@@ -285,6 +289,8 @@ function catalog(){
  picked=new Set([...picked].filter(i=>sizes[i]));
  visible=scope.filter(i=>sizes[i]&&norm(topics[i].keywords).includes(norm(filter)));
  if(op){
+  const pending=pool.filter(q=>!graded(q)&&sources.has(q.groups)).length;
+  $('opHelp').textContent=verifiedOnly?'يظهر اسم محاضرة الجامعة ورقم صفحة PDF بعد الإجابة.'+(pending?' أطفئ هذا الخيار لإضافة '+qty(pending)+' للمراجعة.':''):'أسئلة المراجعة لا تدخل في الدرجة.'+(mid?' أطفئ خيار نصف السنة لإظهار الفصل الثاني.':'');
   $('branches').innerHTML=['Operative','Endo','الفصل الثاني'].map((label,g)=>{
    const ids=visible.filter(i=>branch(i)===g);
    return ids.length?btn((ids.every(i=>picked.has(i))?'إلغاء ':'تحديد ')+'<bdi>'+label+'</bdi> ('+num(ids.reduce((a,i)=>a+sizes[i],0))+')','branch'+g,'soft'):''
@@ -299,6 +305,10 @@ function counts(){
  let ids=selected();
  $('all').disabled=!visible.length;$('all').innerHTML=icon('all',19)+(visible.length&&visible.every(i=>picked.has(i))?'إلغاء التحديد':filter?'تحديد النتائج':patho?'كل المحاضرات':'تحديد الكل');
  $('tn').textContent=num(picked.size);$('qn').textContent=num(ids.length);$('count').textContent=ids.length?'':patho&&!sources.size?'حدّد نوع الأسئلة':'حدّد محاضرة للبدء';
+ if(op&&ids.length){
+  const n=ids.filter(i=>graded(Q[i])).length;
+  $('count').textContent=n===ids.length?'جميع الأسئلة تدخل في الدرجة':num(n)+' للتصحيح · '+num(ids.length-n)+' للمراجعة فقط'
+ }
  $('start').disabled=!ids.length
 }
 function persist(){stored=save('run',run)}
@@ -318,7 +328,7 @@ function start(ids,retry=false){
  for(const i of ids)orders[i]=shuffle(Q[i],run?.orders?.[i]);
  run={ids,orders,answers:{},at:0,done:false,retry};persist();quiz()
 }
-const dates=q=>patho?'<div class="inline tags">'+q.refs.map(x=>'<span class="chip'+(q.groups==='E'?' training':'')+'">'+safe(x)+'</span>').join('')+'</div>':ped?'<div class="inline tags">'+(q.extra?'<span class="chip training">إثرائي</span>':'<span class="chip">الامتحان الفصلي</span><span class="chip">السؤال '+num(q.no)+' في الورقة</span>')+'</div>':q.extra?'<div class="inline tags"><span class="chip training">إثرائي · بنمط الوزاري</span></div>':'<div class="inline tags"><span class="chip">وزاري</span>'+(q.y.length?q.y.map(d=>'<span class="chip">'+d.split('-')[0]+(d.includes('-')?' · الدور '+(d.endsWith('1')?'الأول':'الثاني'):'')+'</span>').join(''):'<span class="chip">السنة غير مذكورة</span>')+'</div>';
+const dates=q=>op?(graded(q)?'':'<span class="chip training">للمراجعة فقط · خارج الدرجة</span>'):patho?'<div class="inline tags">'+q.refs.map(x=>'<span class="chip'+(q.groups==='E'?' training':'')+'">'+safe(x)+'</span>').join('')+'</div>':ped?'<div class="inline tags">'+(q.extra?'<span class="chip training">إثرائي</span>':'<span class="chip">الامتحان الفصلي</span><span class="chip">السؤال '+num(q.no)+' في الورقة</span>')+'</div>':q.extra?'<div class="inline tags"><span class="chip training">إثرائي · بنمط الوزاري</span></div>':'<div class="inline tags"><span class="chip">وزاري</span>'+(q.y.length?q.y.map(d=>'<span class="chip">'+d.split('-')[0]+(d.includes('-')?' · الدور '+(d.endsWith('1')?'الأول':'الثاني'):'')+'</span>').join(''):'<span class="chip">السنة غير مذكورة</span>')+'</div>';
 const stem=q=>'<div lang="en" dir="ltr" class="stem">'+safe(q.q)+'</div>';
 // run.answers always stores the original option index. Only these display functions use letters.
 const original=q=>q.o.map((_,i)=>i);
@@ -379,13 +389,21 @@ function errorNote(q,j){
  return ''
 }
 function reference(q){
- if(op)return '<div class="ref">'+safe(TOP[q.t][1])+'<br>مصدر السؤال · '+safe(q.r)+(q.source?' · <a target="_blank" rel="noopener noreferrer" href="'+safe(q.source[1])+'">'+safe(q.source[0])+'</a>':'')+'</div>';
+ if(op){
+  if(!q.pages?.length)return '';
+  const refs=q.pages.map(([i,p])=>'<div><bdi dir="ltr">'+safe(TOP[i][1])+'</bdi> · '+(/[+-]/.test(p)?'الصفحات':'صفحة')+' <bdi dir="ltr">'+safe(p.replaceAll('+',', ').replaceAll('-','–'))+'</bdi> من ملف PDF</div>').join('');
+  return '<div class="ref uniRef"><strong>'+(graded(q)?'مصدر الإجابة · محاضرات الجامعة':'صفحات ذات صلة من محاضرات الجامعة')+'</strong>'+refs+(q.resolved?'<div>عند اختلاف الإجابات اعتمدنا نص المحاضرة.</div>':'')+'</div>'
+ }
  const [file,page]=q.r.split(' · ');
  const label=ped&&file.endsWith('.pptx')?'الشريحة':'ص';
  const source=q.source?' · <a href="'+safe(q.source[1])+'" target="_blank" rel="noopener noreferrer">'+safe(q.source[0])+'</a>':'';
  return '<div class="ref">'+(patho?'مرجع المحاضرة':'محاضرة الجامعة')+' · <bdi dir="ltr">'+safe(file)+(ped?'':'.pdf')+'</bdi> · '+label+' <bdi dir="ltr">'+safe(page)+'</bdi>'+source+'</div>'
 }
 function why(q,j){
+ if(op&&!graded(q)){
+  const reason=q.b||(q.t>=11?'محاضرة هذا الموضوع من الفصل الثاني غير متوفرة حالياً.':'لم نجد في المحاضرات المتاحة نصاً يحسم الإجابة.');
+  return '<div class="explain"><h3>للمراجعة فقط</h3><p>'+safe(reason)+'</p>'+reference(q)+'<p>لا يدخل هذا السؤال في الدرجة.</p></div>'
+ }
  const wrong=graded(q)&&q.k!==j;
  const hint=wrong?(patho||ped?q.h:surgeryHints[Q.indexOf(q)]):'';
  const note=wrong?errorNote(q,j):'';
