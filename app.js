@@ -223,7 +223,7 @@ function openSubject(key){
  const read=k=>readGlobal(prefix+k),save=(k,v)=>saveGlobal(prefix+k,v);
  const name=op?'معالجة الأسنان · Operative & Endo':patho?'أمراض الفم':ped?'طب أسنان الأطفال':'جراحة الفم';
  $('course').textContent=name;
- if(op)$('info').onclick=()=>dialog('التصحيح ومراجع الإجابات','<p>يشمل نصف السنة ٨ محاضرات معالجة و٣ محاضرات إندو. كل سؤال تجيب عنه يدخل في الدرجة.</p><p>بعد الإجابة يظهر الشرح، ومعه اسم محاضرة الجامعة ورقم صفحة PDF عند توفرهما. يُحسب الغلاف صفحة أولى.</p><p>نعتمد مفتاح السؤال ونرجع إلى محاضرات الجامعة عند اختلاف الإجابات.</p>');
+ if(op)$('info').onclick=()=>dialog('التصحيح ومراجع الإجابات','<p>يشمل نصف السنة ٨ محاضرات معالجة و٣ محاضرات إندو. كل سؤال تجيب عنه يدخل في الدرجة.</p><p>يظهر رقم السؤال من ورقة الدكتورة أو سنة الوزاري والدور عند توفرهما. بعد الإجابة يظهر الشرح ومرجع المحاضرة إن توفر. الصفحة ذات الصلة تشرح جزءاً من الموضوع وقد لا تحسم كل الخيارات. يُحسب الغلاف صفحة أولى.</p><p>نعتمد مفتاح السؤال ونرجع إلى محاضرات الجامعة عند اختلاف الإجابات.</p>');
  else if(patho)$('info').onclick=()=>dialog('مصادر أسئلة أمراض الفم','<p>تشمل الأسئلة المحاضرات ١ و٢ و٦ فقط. الفصلي يضمّ عشرة أسئلة من ورقة الامتحان، ستة عن الخزعة وأربعة عن التئام الجروح. الأسئلة الإثرائية تمارين جديدة بنمط الفصلي، خمسة لكل محاضرة.</p><p>تظهر ملاحظات التصحيح واستكمال النصوص المقطوعة مع الإجابات. يشير «وزاري» إلى ملف التقويمي، و«بغداد» إلى التجميعة المنسوبة لجامعة بغداد. لم يُذكر اسم الجامعة بوضوح في ملفات الفصل الأول والنهائي.</p><p>أسئلة الكتاب من MCQs in Oral Pathology (With Explanatory Answers). قد يظهر السؤال في أكثر من مصدر، ويُحسب مرة واحدة عند الجمع بين المصادر.</p><p>نُقّحت الصياغات والخيارات بما يناسب المحاضرات. التصحيح مبني على المحاضرات وليس مفتاحًا رسميًا. أرقام الصفحات حسب ملف PDF.</p>');
  else if(ped)$('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ الامتحان الفصلي ٢٠ سؤالًا من ورقة الدكتورة مع أرقامها الأصلية. يتغيّر ترتيب الأسئلة والخيارات مع كل محاولة. أُضيف ٧٠ سؤالًا إثرائيًا من المحاضرات التسع. اختر «الاثنان معًا» للتدرّب على عشرة أسئلة لكل محاضرة.</p><p>الحلول مبنية على محاضرات الجامعة، وورقة الأسئلة لا تتضمّن مفتاح تصحيح. يبيّن كل سؤال اسم الملف ورقم الصفحة أو الشريحة، مع ملاحظة عند الاستنتاج أو الالتباس.</p><p>للمذاكرة فقط. الأسئلة والشروح ليست تعليمات علاجية.</p>'+dedication);
  else $('info').onclick=()=>dialog('الأسئلة والتصحيح','<p>يضمّ بنك جراحة الفم للمرحلة الرابعة ٣٠٢ سؤال وزاري و٨٠ سؤالاً إثرائياً. الأسئلة الإثرائية تمارين جديدة مبنيّة على محاضرات نصف السنة الـ١١ وتحاكي نمط الوزاري. تظهر بوسم «إثرائي» لتمييزها عن الأسئلة الوزارية الأصلية.</p><p>تظهر السنوات والأدوار مع الأسئلة الوزارية عند توفّرها، ويتغيّر ترتيب الأسئلة والخيارات في كل محاولة جديدة. عند الإشارة إلى أكثر من خيار، تتبع الحروف الترتيب الظاهر أمامك. قُسّمت الأبواب المشتركة حسب الموضوع.</p><p>التصحيح والشرح مبنيان على ١١ ملفاً من محاضرات الجامعة. يظهر اسم الملف ورقم صفحة PDF بعد الإجابة. بعض الإجابات مستنتجة من الجدول أو من مقارنة الخيارات، وتظهر ملاحظات الصياغة والاختلاف باللون الكهرماني.</p><p>تستند الإجابات إلى محاضرات الجامعة. إذا لم يتوفّر جواب موثّق، يُحفظ اختيارك للمراجعة دون اعتباره خطأ.</p><p>للمذاكرة فقط. لا تستخدم خيارات الامتحان أو الشرح كتعليمات علاجية.</p>'+dedication);
@@ -271,6 +271,7 @@ function home(){
  catalog();moveTop()
 }
 const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').trim();
+const opSearch=s=>norm(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[ًٌٍَُِّْـ]/g,'').replace(/الاندو|اندو/g,'endo').replace(/(?:ال)?او[بپ]ر[اي]?ت[ي]?[فڤ]/g,'operative').replace(/(?:محاضره|lec(?:ture)?)[. ]*/g,'').replace(/ +/g,' ').trim();
 const branch=i=>i<8?0:i<11?1:2;
 function catalog(){
  const scope=mid?midTopics:allTopics;
@@ -284,7 +285,7 @@ function catalog(){
   $('find').disabled=!sources.size;
  }
  picked=new Set([...picked].filter(i=>sizes[i]));
- visible=scope.filter(i=>sizes[i]&&norm(topics[i].keywords).includes(norm(filter)));
+ visible=scope.filter(i=>sizes[i]&&(op?opSearch(topics[i].keywords).includes(opSearch(filter)):norm(topics[i].keywords).includes(norm(filter))));
  if(op){
   $('branches').innerHTML=['Operative','Endo','الفصل الثاني'].map((label,g)=>{
    const ids=visible.filter(i=>branch(i)===g);
@@ -320,9 +321,11 @@ function start(ids,retry=false){
  run={ids,orders,answers:{},at:0,done:false,retry};persist();quiz()
 }
 function operativeSource(q){
- const chips=modes.filter(([key])=>q.groups.includes(key)).map(([key,label])=>
-  '<span class="chip'+(key==='D'?' training':'')+'">'+safe(label)+'</span>');
- return '<div class="inline tags"><span>مصدر السؤال</span>'+chips.join('')+'</div>'
+ const chip=text=>'<span class="chip">'+safe(text)+'</span>';
+ const tags=q.groups==='D'
+  ?chip('أسئلة دكتورة المنهج')+chip('السؤال '+num(q.no)+' في الورقة')
+  :chip('وزاري')+(q.y.length?q.y.map(chip).join(''):chip('السنة غير مذكورة'));
+ return '<div class="inline tags">'+tags+'</div>'
 }
 const dates=q=>op?operativeSource(q):patho?'<div class="inline tags">'+q.refs.map(x=>'<span class="chip'+(q.groups==='E'?' training':'')+'">'+safe(x)+'</span>').join('')+'</div>':ped?'<div class="inline tags">'+(q.extra?'<span class="chip training">إثرائي</span>':'<span class="chip">الامتحان الفصلي</span><span class="chip">السؤال '+num(q.no)+' في الورقة</span>')+'</div>':q.extra?'<div class="inline tags"><span class="chip training">إثرائي · بنمط الوزاري</span></div>':'<div class="inline tags"><span class="chip">وزاري</span>'+(q.y.length?q.y.map(d=>'<span class="chip">'+d.split('-')[0]+(d.includes('-')?' · الدور '+(d.endsWith('1')?'الأول':'الثاني'):'')+'</span>').join(''):'<span class="chip">السنة غير مذكورة</span>')+'</div>';
 const stem=q=>'<div lang="en" dir="ltr" class="stem">'+safe(q.q)+'</div>';
@@ -386,9 +389,10 @@ function errorNote(q,j){
 }
 function reference(q){
  if(op){
-  if(!q.pages?.length)return '';
-  const refs=q.pages.map(([i,p])=>'<div><bdi dir="ltr">'+safe(TOP[i][1])+'</bdi> · '+(/[+-]/.test(p)?'الصفحات':'صفحة')+' <bdi dir="ltr">'+safe(p.replaceAll('+',', ').replaceAll('-','–'))+'</bdi> من ملف PDF</div>').join('');
-  return '<div class="ref uniRef"><strong>مصدر الإجابة · محاضرات الجامعة</strong>'+refs+(q.resolved?'<div>عند اختلاف الإجابات اعتمدنا نص المحاضرة.</div>':'')+'</div>'
+  const pages=q.pages||q.related;
+  if(!pages?.length)return '';
+  const refs=pages.map(([i,p])=>'<div><bdi dir="ltr">'+safe(TOP[i][1])+'</bdi> · '+(/[+-]/.test(p)?'الصفحات':'صفحة')+' <bdi dir="ltr">'+safe(p.replaceAll('+',', ').replaceAll('-','–'))+'</bdi> من ملف PDF</div>').join('');
+  return '<div class="ref uniRef"><strong>'+(q.pages?'مصدر الإجابة · محاضرات الجامعة':'للمراجعة · موضوع ذو صلة بالمحاضرة')+'</strong>'+refs+(q.resolved?'<div>عند اختلاف الإجابات اعتمدنا نص المحاضرة.</div>':'')+'</div>'
  }
  const [file,page]=q.r.split(' · ');
  const label=ped&&file.endsWith('.pptx')?'الشريحة':'ص';
